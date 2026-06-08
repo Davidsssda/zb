@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.ReportDataMapper">
+    
+    <resultMap type="ReportDataEntity" id="ReportDataResult">
+        <result property="id"    column="id"    />
+        <result property="reportCode"    column="report_code"    />
+        <result property="parentReportCode"    column="parent_report_code"    />
+        <result property="reportName"    column="report_name"    />
+        <result property="reportType"    column="report_type"    />
+        <result property="startDate"    column="start_date"    />
+        <result property="endDate"    column="end_date"    />
+        <result property="pushStatus"    column="push_status"    />
+        <result property="pushDate"    column="push_date"    />
+        <result property="reportDataPath"    column="report_data_path"    />
+        <result property="riskCode"    column="risk_code"    />
+        <result property="riskName"    column="risk_name"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectReportDataVo">
+        select id, report_code, parent_report_code, report_name, report_type, start_date, end_date, push_status, push_date, report_data_path,risk_code, risk_name, status, remark, is_del, create_by, create_time, update_by, update_time from t_report_data
+    </sql>
+
+    <select id="selectReportDataById" parameterType="Long" resultMap="ReportDataResult">
+        <include refid="selectReportDataVo"/> where id = #{id}
+    </select>
+
+    <select id="selectReportDataList" parameterType="ReportDataQuery" resultMap="ReportDataResult">
+        <include refid="selectReportDataVo"/>
+        where is_del = 0
+        <if test="reportCode != null  and reportCode != ''"> and report_code = #{reportCode}</if>
+        <if test="reportName != null  and reportName != ''"> and report_name like concat('%', #{reportName}, '%')</if>
+        <if test="parentReportCode != null  and parentReportCode != ''"> and parent_report_code = #{parentReportCode}</if>
+        <if test="startDate != null"> and start_date = #{startDate}</if>
+        <if test="endDate != null"> and end_date = #{endDate}</if>
+        <if test="pushStatus != null"> and push_status = #{pushStatus}</if>
+        <if test="pushDate != null"> and push_date = #{pushDate}</if>
+        <if test="riskCode != null and riskCode != ''"> and risk_code = #{riskCode}</if>
+        <if test="status != null"> and status = #{status}</if>
+        <!-- 报表类型，指定查询 -->
+        <if test="reportType != null"> and report_type = #{reportType}</if>
+        <!-- 报表类型，指定集合查询 -->
+        <if test="reportTypes != null and reportTypes.size() > 0">
+            and report_type in
+            <foreach item="reportType" collection="reportTypes" open="(" separator="," close=")">
+                #{reportType}
+            </foreach>
+        </if>
+        order by id desc
+    </select>
+
+    <insert id="insertReportData" parameterType="ReportDataEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into t_report_data
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="reportCode != null and reportCode != ''">report_code,</if>
+            <if test="parentReportCode != null and parentReportCode != ''">parent_report_code,</if>
+            <if test="reportName != null and reportName != ''">report_name,</if>
+            <if test="reportType != null and reportType != ''">report_type,</if>
+            <if test="startDate != null">start_date,</if>
+            <if test="endDate != null">end_date,</if>
+            <if test="pushStatus != null">push_status,</if>
+            <if test="pushDate != null">push_date,</if>
+            <if test="reportDataPath != null and reportDataPath != ''">report_data_path,</if>
+            <if test="riskCode != null and riskCode != ''">risk_code,</if>
+            <if test="riskName != null and riskName != ''">risk_name,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDel != null">is_del,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="reportCode != null and reportCode != ''">#{reportCode},</if>
+            <if test="parentReportCode != null and parentReportCode != ''">#{parentReportCode},</if>
+            <if test="reportName != null and reportName != ''">#{reportName},</if>
+            <if test="reportType != null and reportType != ''">#{reportType},</if>
+            <if test="startDate != null">#{startDate},</if>
+            <if test="endDate != null">#{endDate},</if>
+            <if test="pushStatus != null">#{pushStatus},</if>
+            <if test="pushDate != null">#{pushDate},</if>
+            <if test="reportDataPath != null and reportDataPath != ''">#{reportDataPath},</if>
+            <if test="riskCode != null and riskCode != ''">#{riskCode},</if>
+            <if test="riskName != null and riskName != ''">#{riskName},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateReportData" parameterType="ReportDataEntity">
+        update t_report_data
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="reportCode != null and reportCode != ''">report_code = #{reportCode},</if>
+            <if test="parentReportCode != null and parentReportCode != ''">parent_report_code = #{parentReportCode},</if>
+            <if test="reportName != null and reportName != ''">report_name = #{reportName},</if>
+            <if test="reportType != null and reportType != ''">report_type = #{reportType},</if>
+            <if test="startDate != null">start_date = #{startDate},</if>
+            <if test="endDate != null">end_date = #{endDate},</if>
+            <if test="pushStatus != null">push_status = #{pushStatus},</if>
+            <if test="pushDate != null">push_date = #{pushDate},</if>
+            <if test="reportDataPath != null and reportDataPath != ''">report_data_path = #{reportDataPath},</if>
+            <if test="riskCode != null and riskCode != ''">risk_code = #{riskCode},</if>
+            <if test="riskName != null and riskName != ''">risk_name = #{riskName},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDel != null">is_del = #{isDel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteReportDataById" parameterType="Long">
+        update t_report_data set is_del = 1 where id = #{id}
+    </delete>
+
+    <delete id="deleteReportDataByIds" parameterType="String">
+        update t_report_data set is_del = 1 where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectReportDataListByReportCodes" parameterType="String" resultMap="ReportDataResult">
+        <include refid="selectReportDataVo"/> where is_del = 0 and parent_report_code in
+        <foreach item="reportCode" collection="reportCodes" open="(" separator="," close=")">
+            #{reportCode}
+        </foreach>
+    </select>
+
+    <select id="selectReportDataListByReportCode" parameterType="String" resultMap="ReportDataResult">
+        <include refid="selectReportDataVo"/> where is_del = 0 and parent_report_code = #{reportCode}
+    </select>
+
+</mapper>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.CedeoutRateInfoApplyMapper">
+    
+    <resultMap type="CedeoutRateInfoApplyEntity" id="CedeoutRateInfoApplyResult">
+        <result property="id"    column="id"    />
+        <result property="batchNo"    column="batch_no"    />
+        <result property="version"    column="version"    />
+        <result property="rateCode"    column="rate_code"    />
+        <result property="rateName"    column="rate_name"    />
+        <result property="rateType"    column="rate_type"    />
+        <result property="importStatus"    column="import_status"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectCedeoutRateInfoApplyVo">
+        select id, batch_no, version, rate_code, rate_name, rate_type, import_status, status, remark, is_del, create_by, create_time, update_by, update_time from t_cedeout_rate_info_apply
+    </sql>
+
+    <select id="selectCedeoutRateInfoApplyList" parameterType="CedeoutRateInfoApplyQuery" resultMap="CedeoutRateInfoApplyResult">
+        <include refid="selectCedeoutRateInfoApplyVo"/>
+        <where>  
+            <if test="batchNo != null  and batchNo != ''"> and batch_no = #{batchNo}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="rateCode != null  and rateCode != ''"> and rate_code = #{rateCode}</if>
+            <if test="rateName != null  and rateName != ''"> and rate_name like concat('%', #{rateName}, '%')</if>
+            <if test="rateType != null "> and rate_type = #{rateType}</if>
+            <if test="importStatus != null "> and import_status = #{importStatus}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="isDel != null "> and is_del = #{isDel}</if>
+        </where>
+    </select>
+    
+    <select id="selectCedeoutRateInfoApplyById" parameterType="Long" resultMap="CedeoutRateInfoApplyResult">
+        <include refid="selectCedeoutRateInfoApplyVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCedeoutRateInfoApply" parameterType="CedeoutRateInfoApplyEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into t_cedeout_rate_info_apply
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">batch_no,</if>
+            <if test="version != null">version,</if>
+            <if test="rateCode != null and rateCode != ''">rate_code,</if>
+            <if test="rateName != null and rateName != ''">rate_name,</if>
+            <if test="rateType != null">rate_type,</if>
+            <if test="importStatus != null">import_status,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDel != null">is_del,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">#{batchNo},</if>
+            <if test="version != null">#{version},</if>
+            <if test="rateCode != null and rateCode != ''">#{rateCode},</if>
+            <if test="rateName != null and rateName != ''">#{rateName},</if>
+            <if test="rateType != null">#{rateType},</if>
+            <if test="importStatus != null">#{importStatus},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCedeoutRateInfoApply" parameterType="CedeoutRateInfoApplyEntity">
+        update t_cedeout_rate_info_apply
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">batch_no = #{batchNo},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="rateCode != null and rateCode != ''">rate_code = #{rateCode},</if>
+            <if test="rateName != null and rateName != ''">rate_name = #{rateName},</if>
+            <if test="rateType != null">rate_type = #{rateType},</if>
+            <if test="importStatus != null">import_status = #{importStatus},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDel != null">is_del = #{isDel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCedeoutRateInfoApplyById" parameterType="Long">
+        delete from t_cedeout_rate_info_apply where id = #{id}
+    </delete>
+
+    <delete id="deleteCedeoutRateInfoApplyByIds" parameterType="String">
+        delete from t_cedeout_rate_info_apply where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,71 @@
+package com.reinsurance.domain;
+
+import java.math.BigDecimal;
+import java.util.Date;
+import com.fasterxml.jackson.annotation.JsonFormat;
+
+import com.jd.lightning.common.core.domain.BaseEntity;
+
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+/**
+ * 再保合同责任申请对象 t_cedeout_contract_liability_apply
+ * 
+ * @author wuzichang
+ * @date 2024-03-18
+ */
+@Data
+@EqualsAndHashCode(callSuper=true)
+public class CedeoutContractLiabilityApplyEntity extends BaseEntity
+{
+    private static final long serialVersionUID = 1L;
+
+    /** 主键自增 */
+    private Long id;
+
+    /** 批次号 */
+    private String batchNo;
+
+    /** 版本号 */
+    private Long version;
+    /** 合同ID */
+    private Long contractId;
+    /** 合同编码 */
+    private String contractCode;
+
+    /** 险种编码 */
+    private String riskCode;
+
+    /** 责任编码 */
+    private String liabilityCode;
+
+    /** 匹配开始日期 */
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private Date startDate;
+
+    /** 匹配结束日期 */
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private Date endDate;
+
+    /** 分保方式 */
+    private Integer cedeoutWay;
+
+    /** 自留额 */
+    private BigDecimal selfAmount;
+
+    /** 自留比例 */
+    private BigDecimal selfRatio;
+
+    /** 分出比例 */
+    private BigDecimal cedeoutRatio;
+
+    /** 自留额线 */
+    private String retentionLine;
+    /** 状态（0=有效,1=无效） */
+    private Integer status;
+
+    /** 是否删除（0=未删除,1=已删除） */
+    private Integer isDel;
+
+}

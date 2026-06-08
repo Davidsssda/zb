@@ -1,0 +1,14 @@
+#刷新保单给付责任视图5276993d281697c9c35cb51e55132907
+REFRESH MATERIALIZED VIEW v_dws_cont_liability;
+
+#刷新再保保单给付责任视图631065323880e8540b0f9765810f940a
+REFRESH MATERIALIZED VIEW v_dws_policy;
+
+#刷新保全视图849e39dd017ead2bcd887d111fe0a276
+REFRESH MATERIALIZED VIEW v_dws_edor;
+
+#刷新理赔视图18259e4dfb9f3a49212d87ffea3e85a8
+REFRESH MATERIALIZED VIEW v_dws_claim;
+
+#刷新保单状态轨迹视图ea63dd2d109a044356e4ccf3d7414e2c
+REFRESH MATERIALIZED VIEW v_dws_policy_state;

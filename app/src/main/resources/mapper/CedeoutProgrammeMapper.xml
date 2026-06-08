@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.CedeoutProgrammeMapper">
+    
+    <resultMap type="CedeoutProgrammeEntity" id="CedeoutProgrammeResult">
+        <result property="id"    column="id"    />
+        <result property="batchNo"    column="batch_no"    />
+        <result property="version"    column="version"    />
+        <result property="virtualCode"    column="virtual_code"    />
+        <result property="programmeCode"    column="programme_code"    />
+        <result property="programmeName"    column="programme_name"    />
+        <result property="cedeoutType"    column="cedeout_type"    />
+        <result property="addupRiskCode"    column="addup_risk_code"    />
+        <result property="addupRiskName"    column="addup_risk_name"    />
+        <result property="cedeoutMode"    column="cedeout_mode"    />
+        <result property="cedeoutWay"    column="cedeout_way"    />
+        <result property="cedeoutCompanyNum"    column="cedeout_company_num"    />
+        <result property="excessLevel"    column="excess_level"    />
+        <result property="addupAmountType"    column="addup_amount_type"    />
+        <result property="payIntv"    column="pay_intv"    />
+        <result property="firstExcessType"    column="first_excess_type"    />
+        <result property="firstExcessValue"    column="first_excess_value"    />
+        <result property="secondExcessType"    column="second_excess_type"    />
+        <result property="secondExcessValue"    column="second_excess_value"    />
+        <result property="selfScale"    column="self_scale"    />
+        <result property="status"    column="status"    />
+        <result property="backTrackStatus"    column="back_track_status"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="startBusiOccurDate"    column="start_busi_occur_date"    />
+        <result property="endBusiOccurDate"    column="end_busi_occur_date"    />
+    </resultMap>
+
+    <sql id="selectCedeoutProgrammeVo">
+        select id, batch_no, version, virtual_code, programme_code, programme_name, cedeout_type, addup_risk_code, addup_risk_name, cedeout_mode, cedeout_way, cedeout_company_num, excess_level, addup_amount_type, pay_intv, first_excess_type, first_excess_value, second_excess_type, second_excess_value, self_scale, status,back_track_status, remark, is_del, create_by, create_time, update_by, update_time,start_busi_occur_date, end_busi_occur_date from t_cedeout_programme
+    </sql>
+
+    <select id="selectCedeoutProgrammeList" parameterType="CedeoutProgrammeQuery" resultMap="CedeoutProgrammeResult">
+        <include refid="selectCedeoutProgrammeVo"/>
+        <where>  
+            <if test="batchNo != null  and batchNo != ''"> and batch_no = #{batchNo}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="virtualCode != null  and virtualCode != ''"> and virtual_code = #{virtualCode}</if>
+            <if test="programmeCode != null  and programmeCode != ''"> and programme_code = #{programmeCode}</if>
+            <if test="programmeName != null  and programmeName != ''"> and programme_name = #{programmeName}</if>
+            <if test="cedeoutType != null "> and cedeout_type = #{cedeoutType}</if>
+            <if test="addupRiskCode != null  and addupRiskCode != ''"> and addup_risk_code = #{addupRiskCode}</if>
+            <if test="addupRiskName != null  and addupRiskName != ''"> and addup_risk_name = #{addupRiskName}</if>
+            <if test="cedeoutMode != null "> and cedeout_mode = #{cedeoutMode}</if>
+            <if test="cedeoutWay != null "> and cedeout_way = #{cedeoutWay}</if>
+            <if test="cedeoutCompanyNum != null "> and cedeout_company_num = #{cedeoutCompanyNum}</if>
+            <if test="excessLevel != null "> and excess_level = #{excessLevel}</if>
+            <if test="addupAmountType != null "> and addup_amount_type = #{addupAmountType}</if>
+            <if test="payIntv != null "> and pay_intv = #{payIntv}</if>
+            <if test="firstExcessType != null "> and first_excess_type = #{firstExcessType}</if>
+            <if test="firstExcessValue != null "> and first_excess_value = #{firstExcessValue}</if>
+            <if test="secondExcessType != null "> and second_excess_type = #{secondExcessType}</if>
+            <if test="secondExcessValue != null "> and second_excess_value = #{secondExcessValue}</if>
+            <if test="selfScale != null "> and self_scale = #{selfScale}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="backTrackStatus != null "> and back_track_status = #{backTrackStatus}</if>
+            <if test="params.virtualCodes != null and params.virtualCodes.size > 0">
+            	and virtual_code in
+	            <foreach item="virtualCode" collection="params.virtualCodes" open="(" separator="," close=")">
+	            	#{virtualCode}
+	            </foreach>
+            </if>
+             and is_del = 0
+        </where>
+    </select>
+    
+    <select id="selectCedeoutProgrammeById" parameterType="Long" resultMap="CedeoutProgrammeResult">
+        <include refid="selectCedeoutProgrammeVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectCedeoutProgrammeByCode" parameterType="String" resultMap="CedeoutProgrammeResult">
+        <include refid="selectCedeoutProgrammeVo"/>
+        where programme_code = #{programmeCode}
+    </select>
+
+    <insert id="insertCedeoutProgramme" parameterType="CedeoutProgrammeEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into t_cedeout_programme
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">batch_no,</if>
+            <if test="version != null">version,</if>
+            <if test="virtualCode != null and virtualCode != ''">virtual_code,</if>
+            <if test="programmeCode != null and programmeCode != ''">programme_code,</if>
+            <if test="programmeName != null and programmeName != ''">programme_name,</if>
+            <if test="cedeoutType != null">cedeout_type,</if>
+            <if test="addupRiskCode != null and addupRiskCode != ''">addup_risk_code,</if>
+            <if test="addupRiskName != null  and addupRiskName != ''"> addup_risk_name,</if>
+            <if test="cedeoutMode != null">cedeout_mode,</if>
+            <if test="cedeoutWay != null">cedeout_way,</if>
+            <if test="cedeoutCompanyNum != null">cedeout_company_num,</if>
+            <if test="excessLevel != null">excess_level,</if>
+            <if test="addupAmountType != null">addup_amount_type,</if>
+            <if test="payIntv != null">pay_intv,</if>
+            <if test="firstExcessType != null">first_excess_type,</if>
+            <if test="firstExcessValue != null">first_excess_value,</if>
+            <if test="secondExcessType != null">second_excess_type,</if>
+            <if test="secondExcessValue != null">second_excess_value,</if>
+            <if test="selfScale != null">self_scale,</if>
+            <if test="status != null">status,</if>
+            <if test="backTrackStatus != null">back_track_status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDel != null">is_del,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="startBusiOccurDate != null">start_busi_occur_date,</if>
+            <if test="endBusiOccurDate != null">end_busi_occur_date,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">#{batchNo},</if>
+            <if test="version != null">#{version},</if>
+            <if test="virtualCode != null and virtualCode != ''">#{virtualCode},</if>
+            <if test="programmeCode != null and programmeCode != ''">#{programmeCode},</if>
+            <if test="programmeName != null and programmeName != ''">#{programmeName},</if>
+            <if test="cedeoutType != null">#{cedeoutType},</if>
+            <if test="addupRiskCode != null and addupRiskCode != ''">#{addupRiskCode},</if>
+            <if test="addupRiskName != null  and addupRiskName != ''"> #{addupRiskName}, </if>
+            <if test="cedeoutMode != null">#{cedeoutMode},</if>
+            <if test="cedeoutWay != null">#{cedeoutWay},</if>
+            <if test="cedeoutCompanyNum != null">#{cedeoutCompanyNum},</if>
+            <if test="excessLevel != null">#{excessLevel},</if>
+            <if test="addupAmountType != null">#{addupAmountType},</if>
+            <if test="payIntv != null">#{payIntv},</if>
+            <if test="firstExcessType != null">#{firstExcessType},</if>
+            <if test="firstExcessValue != null">#{firstExcessValue},</if>
+            <if test="secondExcessType != null">#{secondExcessType},</if>
+            <if test="secondExcessValue != null">#{secondExcessValue},</if>
+            <if test="selfScale != null">#{selfScale},</if>
+            <if test="status != null">#{status},</if>
+            <if test="backTrackStatus != null">#{backTrackStatus},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="startBusiOccurDate != null">#{startBusiOccurDate},</if>
+            <if test="endBusiOccurDate != null">#{endBusiOccurDate},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCedeoutProgramme" parameterType="CedeoutProgrammeEntity">
+        update t_cedeout_programme
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">batch_no = #{batchNo},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="virtualCode != null and virtualCode != ''">virtual_code = #{virtualCode},</if>
+            <if test="programmeName != null and programmeName != ''">programme_name = #{programmeName},</if>
+            <if test="cedeoutType != null">cedeout_type = #{cedeoutType},</if>
+            <if test="cedeoutMode != null">cedeout_mode = #{cedeoutMode},</if>
+            <if test="cedeoutWay != null">cedeout_way = #{cedeoutWay},</if>
+            <if test="cedeoutCompanyNum != null">cedeout_company_num = #{cedeoutCompanyNum},</if>
+            <if test="excessLevel != null">excess_level = #{excessLevel},</if>
+            <if test="payIntv != null">pay_intv = #{payIntv},</if>
+            addup_risk_code = #{addupRiskCode},
+            addup_risk_name = #{addupRiskName},
+            addup_amount_type = #{addupAmountType},
+            first_excess_type = #{firstExcessType},
+            first_excess_value = #{firstExcessValue},
+            second_excess_type = #{secondExcessType},
+            second_excess_value = #{secondExcessValue},
+            self_scale = #{selfScale},
+            start_busi_occur_date = #{startBusiOccurDate},
+            end_busi_occur_date = #{endBusiOccurDate},
+            <if test="status != null">status = #{status},</if>
+            <if test="backTrackStatus != null">back_track_status = #{backTrackStatus},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDel != null">is_del = #{isDel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateCedeoutProgrammeById" parameterType="Long">
+        update t_cedeout_programme set is_del = 0 where id = #{id}
+    </update>
+
+    <delete id="deleteCedeoutProgrammeById" parameterType="Long">
+        delete from t_cedeout_programme where id = #{id}
+    </delete>
+
+    <delete id="deleteCedeoutProgrammeByIds" parameterType="String">
+        delete from t_cedeout_programme where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="updateProgrammeBackTrackStatusByIds">
+        update t_cedeout_programme set back_track_status=#{backTrackStatus}, update_time=now(), update_by='system' where id in 
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

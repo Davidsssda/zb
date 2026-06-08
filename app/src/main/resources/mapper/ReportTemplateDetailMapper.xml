@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.ReportTemplateDetailMapper">
+    
+    <resultMap type="ReportTemplateDetailEntity" id="ReportTemplateDetailResult">
+        <result property="id"    column="id"    />
+        <result property="reportCode"    column="report_code"    />
+        <result property="reportName"    column="report_name"    />
+        <result property="fieldName"    column="field_name"    />
+        <result property="headerName"    column="header_name"    />
+        <result property="showOrder"    column="show_order"    />
+        <result property="statLogic"    column="stat_logic"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectReportTemplateDetailVo">
+        select id, report_code, report_name, field_name, header_name, show_order, stat_logic, status, remark, is_del, create_by, create_time, update_by, update_time from t_report_template_detail
+    </sql>
+
+    <select id="selectReportTemplateDetailList" parameterType="ReportTemplateDetailQuery" resultMap="ReportTemplateDetailResult">
+        <include refid="selectReportTemplateDetailVo"/>
+        <where>  
+            <if test="reportCode != null  and reportCode != ''"> and report_code = #{reportCode}</if>
+            <if test="reportName != null  and reportName != ''"> and report_name like concat('%', #{reportName}, '%')</if>
+            <if test="fieldName != null  and fieldName != ''"> and field_name like concat('%', #{fieldName}, '%')</if>
+            <if test="headerName != null  and headerName != ''"> and header_name like concat('%', #{headerName}, '%')</if>
+            <if test="showOrder != null "> and show_order = #{showOrder}</if>
+            <if test="statLogic != null "> and stat_logic = #{statLogic}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="isDel != null "> and is_del = #{isDel}</if>
+        </where>
+        order by show_order
+    </select>
+    
+    <select id="selectReportTemplateDetailById" parameterType="Long" resultMap="ReportTemplateDetailResult">
+        <include refid="selectReportTemplateDetailVo"/>
+        where id = #{id}
+    </select>
+    
+    <select id="selectReportColumnsByReportCode" parameterType="String" resultMap="ReportTemplateDetailResult">
+        <include refid="selectReportTemplateDetailVo"/>
+        where report_code = #{reportCode} order by show_order
+    </select>
+    
+    <insert id="insertReportTemplateDetail" parameterType="ReportTemplateDetailEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into t_report_template_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="reportCode != null and reportCode != ''">report_code,</if>
+            <if test="reportName != null and reportName != ''">report_name,</if>
+            <if test="fieldName != null and fieldName != ''">field_name,</if>
+            <if test="headerName != null and headerName != ''">header_name,</if>
+            <if test="showOrder != null">show_order,</if>
+            <if test="statLogic != null">stat_logic,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDel != null">is_del,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="reportCode != null and reportCode != ''">#{reportCode},</if>
+            <if test="reportName != null and reportName != ''">#{reportName},</if>
+            <if test="fieldName != null and fieldName != ''">#{fieldName},</if>
+            <if test="headerName != null and headerName != ''">#{headerName},</if>
+            <if test="showOrder != null">#{showOrder},</if>
+            <if test="statLogic != null">#{statLogic},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+    
+    <insert id="batchInsertReportTemplateDetail" parameterType="java.util.List" useGeneratedKeys="true" keyProperty="id">
+        insert into t_report_template_detail (report_code, report_name, field_name, header_name, show_order, stat_logic, status, remark, is_del, create_by, create_time, update_by, update_time)
+        values
+        <foreach collection="list" index="index" item="item" separator=",">
+        	(#{item.reportCode}, #{item.reportName}, #{item.fieldName}, #{item.headerName}, #{item.showOrder}, #{item.statLogic}, #{item.status}, #{item.remark}, #{item.isDel}, #{item.createBy}, #{item.createTime}, #{item.updateBy}, #{item.updateTime})
+        </foreach>
+    </insert>
+
+    <update id="updateReportTemplateDetail" parameterType="ReportTemplateDetailEntity">
+        update t_report_template_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="reportCode != null and reportCode != ''">report_code = #{reportCode},</if>
+            <if test="reportName != null and reportName != ''">report_name = #{reportName},</if>
+            <if test="fieldName != null and fieldName != ''">field_name = #{fieldName},</if>
+            <if test="headerName != null and headerName != ''">header_name = #{headerName},</if>
+            <if test="showOrder != null">show_order = #{showOrder},</if>
+            <if test="statLogic != null">stat_logic = #{statLogic},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDel != null">is_del = #{isDel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteReportTemplateDetailById" parameterType="Long">
+        delete from t_report_template_detail where id = #{id}
+    </delete>
+
+    <delete id="deleteReportTemplateDetailByIds" parameterType="String">
+        delete from t_report_template_detail where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteReportTemplateDetailByReportCode" parameterType="String">
+        delete from t_report_template_detail where report_code = #{reportCode}
+    </delete>
+    
+    <delete id="deleteReportTemplateDetailByReportCodes" parameterType="String">
+        delete from t_report_template_detail where report_code in 
+        <foreach item="reportCode" collection="array" open="(" separator="," close=")">
+            #{reportCode}
+        </foreach>
+    </delete>
+    
+</mapper>

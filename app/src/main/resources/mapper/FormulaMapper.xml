@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.FormulaMapper">
+    
+    <resultMap type="FormulaEntity" id="FormulaResult">
+        <result property="id"    column="id"    />
+        <result property="batchNo"    column="batch_no"    />
+        <result property="version"    column="version"    />
+        <result property="formulaCode"    column="formula_code"    />
+        <result property="formulaName"    column="formula_name"    />
+        <result property="formulaBigType"    column="formula_big_type"    />
+        <result property="formulaType"    column="formula_type"    />
+        <result property="cedeoutWay"    column="cedeout_way"    />
+        <result property="payIntv"    column="pay_intv"    />
+        <result property="busiType"    column="busi_type"    />
+        <result property="formulaValue"    column="formula_value"    />
+        <result property="formulaText"    column="formula_text"    />
+        <result property="formulaType"    column="formula_type"    />
+        <result property="formulaRichText"    column="formula_rich_text"    />
+        <result property="formulaDesc"    column="formula_desc"    />
+        <result property="cedeoutMode"    column="cedeout_mode"    />
+        <result property="reinsuranceProject"    column="reinsurance_project"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectFormulaVo">
+        select id, batch_no, version, formula_code, formula_name, formula_big_type, formula_type, cedeout_way, pay_intv, busi_type, formula_value, formula_text, formula_rich_text, formula_desc, cedeout_mode, reinsurance_project, status, remark, is_del, create_by, create_time, update_by, update_time from t_formula
+    </sql>
+
+    <select id="selectFormulaList" parameterType="FormulaQuery" resultMap="FormulaResult">
+        <include refid="selectFormulaVo"/>
+        <where>  
+            <if test="batchNo != null  and batchNo != ''"> and batch_no = #{batchNo}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="formulaCode != null  and formulaCode != ''"> and formula_code = #{formulaCode}</if>
+            <if test="formulaName != null  and formulaName != ''"> and formula_name like concat('%', #{formulaName}, '%')</if>
+            <if test="formulaBigType != null "> and formula_big_type = #{formulaBigType}</if>
+            <if test="formulaType != null and formulaType != ''"> and formula_type = #{formulaType}</if>
+            <if test="cedeoutWay != null "> and cedeout_way = #{cedeoutWay}</if>
+            <if test="payIntv != null  and payIntv != ''"> and pay_intv = #{payIntv}</if>
+            <if test="busiType != null "> and busi_type = #{busiType}</if>
+            <if test="formulaValue != null  and formulaValue != ''"> and formula_value = #{formulaValue}</if>
+            <if test="formulaText != null  and formulaText != ''"> and formula_text like concat('%', #{formulaText}, '%')</if>
+            <if test="formulaRichText != null  and formulaRichText != ''"> and formula_rich_text = #{formulaRichText}</if>
+            <if test="formulaDesc != null  and formulaDesc != ''"> and formula_desc = #{formulaDesc}</if>
+            <if test="cedeoutMode != null"> and cedeout_mode = #{cedeoutMode}</if>
+            <if test="reinsuranceProject != null"> and reinsurance_project = #{reinsuranceProject}</if>
+            <if test="status != null "> and status = #{status}</if>
+            and is_del = 0
+        </where>
+    </select>
+    
+    <select id="selectFormulaById" parameterType="Long" resultMap="FormulaResult">
+        <include refid="selectFormulaVo"/>
+        where id = #{id}
+    </select>
+    
+    <select id="selectFormulaByIds" parameterType="String" resultMap="FormulaResult">
+        <include refid="selectFormulaVo"/> where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+    
+    <select id="selectFormulaByFormulaCode" parameterType="String" resultMap="FormulaResult">
+        <include refid="selectFormulaVo"/>
+        where formula_code = #{formulaCode}
+    </select>
+        
+    <insert id="insertFormula" parameterType="FormulaEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into t_formula
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">batch_no,</if>
+            <if test="version != null">version,</if>
+            <if test="formulaCode != null and formulaCode != ''">formula_code,</if>
+            <if test="formulaName != null and formulaName != ''">formula_name,</if>
+            <if test="formulaBigType != null">formula_big_type,</if>
+            <if test="formulaType != null and formulaType != ''">formula_type,</if>
+            <if test="cedeoutWay != null">cedeout_way,</if>
+            <if test="payIntv != null and payIntv != ''">pay_intv,</if>
+            <if test="busiType != null">busi_type,</if>
+            <if test="formulaValue != null and formulaValue != ''">formula_value,</if>
+            <if test="formulaText != null and formulaText != ''">formula_text,</if>
+            <if test="formulaRichText != null and formulaRichText != ''">formula_rich_text,</if>
+            <if test="formulaDesc != null and formulaDesc != ''">formula_desc,</if>
+            <if test="cedeoutMode != null">cedeout_mode,</if>
+            <if test="reinsuranceProject != null">reinsurance_project,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDel != null">is_del,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">#{batchNo},</if>
+            <if test="version != null">#{version},</if>
+            <if test="formulaCode != null and formulaCode != ''">#{formulaCode},</if>
+            <if test="formulaName != null and formulaName != ''">#{formulaName},</if>
+            <if test="formulaBigType != null">#{formulaBigType},</if>
+            <if test="formulaType != null and formulaType != ''">#{formulaType},</if>
+            <if test="cedeoutWay != null">#{cedeoutWay},</if>
+            <if test="payIntv != null and payIntv != ''">#{payIntv},</if>
+            <if test="busiType != null">#{busiType},</if>
+            <if test="formulaValue != null and formulaValue != ''">#{formulaValue},</if>
+            <if test="formulaText != null and formulaText != ''">#{formulaText},</if>
+            <if test="formulaRichText != null and formulaRichText != ''">#{formulaRichText},</if>
+            <if test="formulaDesc != null and formulaDesc != ''">#{formulaDesc},</if>
+            <if test="cedeoutMode != null">#{cedeoutMode},</if>
+            <if test="reinsuranceProject != null">#{reinsuranceProject},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateFormula" parameterType="FormulaEntity">
+        update t_formula
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">batch_no = #{batchNo},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="formulaCode != null and formulaCode != ''">formula_code = #{formulaCode},</if>
+            <if test="formulaName != null and formulaName != ''">formula_name = #{formulaName},</if>
+            <if test="formulaBigType != null">formula_big_type = #{formulaBigType},</if>
+            <if test="formulaType != null and formulaType != ''">formula_type = #{formulaType},</if>
+            <if test="cedeoutWay != null">cedeout_way = #{cedeoutWay},</if>
+            <if test="payIntv != null and payIntv != ''">pay_intv = #{payIntv},</if>
+            <if test="busiType != null">busi_type = #{busiType},</if>
+            <if test="formulaValue != null and formulaValue != ''">formula_value = #{formulaValue},</if>
+            <if test="formulaText != null and formulaText != ''">formula_text = #{formulaText},</if>
+            <if test="formulaRichText != null and formulaRichText != ''">formula_rich_text = #{formulaRichText},</if>
+            <if test="formulaDesc != null and formulaDesc != ''">formula_desc = #{formulaDesc},</if>
+            <if test="cedeoutMode != null">cedeout_mode = #{cedeoutMode},</if>
+            <if test="reinsuranceProject != null">reinsurance_project = #{reinsuranceProject},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDel != null">is_del = #{isDel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="deleteFormulaById" parameterType="Long">
+        update t_formula set is_del = 1 where id = #{id}
+    </update>
+
+    <update id="deleteFormulaByIds" parameterType="String">
+        update t_formula set is_del = 1 where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+    
+    
+</mapper>

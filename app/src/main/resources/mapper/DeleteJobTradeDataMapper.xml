@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.DeleteJobTradeDataMapper">
+    
+    <delete id="deleteCedeoutBatchLogByBatchNo" parameterType="String">
+        delete from t_cedeout_batch_log where batch_no = #{batchNo}
+    </delete>
+    <delete id="deleteDwsReinsuTradeByBatchNo" parameterType="String">
+        delete from t_dws_reinsu_trade where batch_no = #{batchNo}
+    </delete>
+    
+    <delete id="deleteDwsReinsuPolicyLiabilityByBatchNo" parameterType="String">
+        delete from t_dws_reinsu_policy_liability where batch_no = #{batchNo}
+    </delete>
+</mapper>

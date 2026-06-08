@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.SysFileMapper">
+    
+    <resultMap type="SysFileEntity" id="SysFileResult">
+        <result property="fileId"    column="file_id"    />
+        <result property="filename"    column="filename"    />
+        <result property="originalFilename"    column="original_filename"    />
+        <result property="size"    column="size"    />
+        <result property="ext"    column="ext"    />
+        <result property="url"    column="url"    />
+        <result property="path"    column="path"    />
+        <result property="platform"    column="platform"    />
+        <result property="businessCode"    column="business_code"    />
+        <result property="fileType"    column="file_type"    />
+        <result property="attr"    column="attr"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectSysFileVo">
+        select file_id, filename, original_filename, size, ext, url, path, platform, business_code, file_type, attr, status, create_by, create_time, update_by, update_time, remark from sys_file
+    </sql>
+
+    <select id="selectSysFileList" parameterType="SysFileEntity" resultMap="SysFileResult">
+        <include refid="selectSysFileVo"/>
+        <where>  
+            <if test="filename != null  and filename != ''"> and filename like concat('%', #{filename}, '%')</if>
+            <if test="originalFilename != null  and originalFilename != ''"> and original_filename like concat('%', #{originalFilename}, '%')</if>
+            <if test="size != null "> and size = #{size}</if>
+            <if test="ext != null  and ext != ''"> and ext = #{ext}</if>
+            <if test="url != null  and url != ''"> and url = #{url}</if>
+            <if test="path != null  and path != ''"> and path = #{path}</if>
+            <if test="platform != null  and platform != ''"> and platform = #{platform}</if>
+            <if test="businessCode != null  and businessCode != ''"> and business_code = #{businessCode}</if>
+            <if test="fileType != null  and fileType != ''"> and file_type = #{fileType}</if>
+            <if test="attr != null  and attr != ''"> and attr = #{attr}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysFileByFileId" parameterType="Long" resultMap="SysFileResult">
+        <include refid="selectSysFileVo"/>
+        where file_id = #{fileId}
+    </select>
+        
+    <insert id="insertSysFile" parameterType="SysFileEntity" useGeneratedKeys="true" keyProperty="fileId">
+        insert into sys_file
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="filename != null">filename,</if>
+            <if test="originalFilename != null">original_filename,</if>
+            <if test="size != null">size,</if>
+            <if test="ext != null">ext,</if>
+            <if test="url != null">url,</if>
+            <if test="path != null">path,</if>
+            <if test="platform != null">platform,</if>
+            <if test="businessCode != null">business_code,</if>
+            <if test="fileType != null">file_type,</if>
+            <if test="attr != null">attr,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="filename != null">#{filename},</if>
+            <if test="originalFilename != null">#{originalFilename},</if>
+            <if test="size != null">#{size},</if>
+            <if test="ext != null">#{ext},</if>
+            <if test="url != null">#{url},</if>
+            <if test="path != null">#{path},</if>
+            <if test="platform != null">#{platform},</if>
+            <if test="businessCode != null">#{businessCode},</if>
+            <if test="fileType != null">#{fileType},</if>
+            <if test="attr != null">#{attr},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysFile" parameterType="SysFileEntity">
+        update sys_file
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="filename != null">filename = #{filename},</if>
+            <if test="originalFilename != null">original_filename = #{originalFilename},</if>
+            <if test="size != null">size = #{size},</if>
+            <if test="ext != null">ext = #{ext},</if>
+            <if test="url != null">url = #{url},</if>
+            <if test="path != null">path = #{path},</if>
+            <if test="platform != null">platform = #{platform},</if>
+            <if test="businessCode != null">business_code = #{businessCode},</if>
+            <if test="fileType != null">file_type = #{fileType},</if>
+            <if test="attr != null">attr = #{attr},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where file_id = #{fileId}
+    </update>
+
+    <delete id="deleteSysFileByFileId" parameterType="Long">
+        delete from sys_file where file_id = #{fileId}
+    </delete>
+
+    <delete id="deleteSysFileByFileIds" parameterType="String">
+        delete from sys_file where file_id in 
+        <foreach item="fileId" collection="array" open="(" separator="," close=")">
+            #{fileId}
+        </foreach>
+    </delete>
+</mapper>

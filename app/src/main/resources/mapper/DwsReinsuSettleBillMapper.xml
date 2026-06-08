@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.DwsReinsuSettleBillMapper">
+    
+    <resultMap type="DwsReinsuSettleBillEntity" id="DwsReinsuSettleBillResult">
+        <result property="id"    column="id"    />
+        <result property="billNo"    column="bill_no"    />
+        <result property="companyCode"    column="company_code"    />
+        <result property="companyName"    column="company_name"    />
+        <result property="contractCode"    column="contract_code"    />
+        <result property="contractName"    column="contract_name"    />
+        <result property="accountStartDate"    column="account_start_date"    />
+        <result property="accountEndDate"    column="account_end_date"    />
+        <result property="actualStartDate"    column="actual_start_date"    />
+        <result property="actualEndDate"    column="actual_end_date"    />
+        <result property="settleTradeNo"    column="settle_trade_no"    />
+        <result property="settleDate"    column="settle_date"    />
+        <result property="fundTradeNo"    column="fund_trade_no"    />
+        <result property="accVoucherNo"    column="acc_voucher_no"    />
+        <result property="accVoucherDate"    column="acc_voucher_date"    />
+        <result property="exchangeRate"    column="exchange_rate"    />
+        <result property="currency"    column="currency"    />
+        <result property="confirmStatus"    column="confirm_status"    />
+        <result property="confirmDate"    column="confirm_date"    />
+        <result property="confirmer"    column="confirmer"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectDwsReinsuSettleBillVo">
+        select id, bill_no, company_code, company_name, contract_code, contract_name, account_start_date, account_end_date, actual_start_date, actual_end_date, settle_trade_no, settle_date, fund_trade_no, acc_voucher_no, acc_voucher_date, exchange_rate, currency, confirm_status, confirm_date, confirmer, remark, is_del, create_by, create_time, update_by, update_time from t_dws_reinsu_settle_bill
+    </sql>
+
+    <select id="selectDwsReinsuSettleBillList" parameterType="DwsReinsuSettleBillQuery" resultMap="DwsReinsuSettleBillResult">
+        <include refid="selectDwsReinsuSettleBillVo"/>
+        <where>  
+            <if test="billNo != null  and billNo != ''"> and bill_no = #{billNo}</if>
+            <if test="companyCode != null  and companyCode != ''"> and company_code = #{companyCode}</if>
+            <if test="companyName != null  and companyName != ''"> and company_name like concat('%', #{companyName}, '%')</if>
+            <if test="contractCode != null  and contractCode != ''"> and contract_code = #{contractCode}</if>
+            <if test="contractName != null  and contractName != ''"> and contract_name like concat('%', #{contractName}, '%')</if>
+            <if test="accountStartDate != null "> and account_start_date &gt;= date_format(#{accountStartDate}, '%Y-%m-%d')</if>
+            <if test="accountEndDate != null "> and account_end_date &lt;= date_format(#{accountEndDate}, '%Y-%m-%d')</if>
+            <if test="actualStartDate != null "> and actual_start_date &gt;= date_format(#{actualStartDate}, '%Y-%m-%d')</if>
+            <if test="actualEndDate != null "> and actual_end_date &lt;= date_format(#{actualEndDate}, '%Y-%m-%d')</if>
+            <if test="settleTradeNo != null  and settleTradeNo != ''"> and settle_trade_no = #{settleTradeNo}</if>
+            <if test="settleDate != null "> and settle_date = #{settleDate}</if>
+            <if test="fundTradeNo != null and fundTradeNo != ''"> and fund_trade_no = #{fundTradeNo}</if>
+            <if test="accVoucherNo != null and accVoucherNo != ''"> and acc_voucher_no = #{accVoucherNo}</if>
+            <if test="accVoucherDate != null "> and acc_voucher_date = #{accVoucherDate}</if>
+            <if test="exchangeRate != null "> and exchange_rate = #{exchangeRate}</if>
+            <if test="currency != null  and currency != ''"> and currency = #{currency}</if>
+            <if test="confirmStatus != null "> and confirm_status = #{confirmStatus}</if>
+            <if test="confirmDate != null "> and confirm_date = #{confirmDate}</if>
+            <if test="confirmer != null  and confirmer != ''"> and confirmer = #{confirmer}</if>
+            and is_del = 0
+        </where>
+        order by bill_no desc
+    </select>
+    
+    <select id="selectDwsReinsuSettleBillById" parameterType="Long" resultMap="DwsReinsuSettleBillResult">
+        <include refid="selectDwsReinsuSettleBillVo"/>
+        where id = #{id}
+    </select>
+    
+    <select id="selectDwsReinsuSettleBillByIds" parameterType="String" resultMap="DwsReinsuSettleBillResult">
+        <include refid="selectDwsReinsuSettleBillVo"/> where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+    
+    <select id="selectDwsReinsuSettleBillByBillNo" parameterType="String" resultMap="DwsReinsuSettleBillResult">
+        <include refid="selectDwsReinsuSettleBillVo"/>
+        where bill_no = #{billNo}
+    </select>
+    
+    <select id="selectDwsReinsuSettleExists" parameterType="DwsReinsuSettleBillQuery" resultType="java.lang.Integer">
+        select count(*) from t_dws_reinsu_settle_bill where is_del=0 and company_code = #{companyCode} and contract_code = #{contractCode} 
+        and ((account_start_date between date_format(#{accountStartDate}, '%Y-%m-%d') and date_format(#{accountEndDate}, '%Y-%m-%d')) or (account_end_date between date_format(#{accountStartDate}, '%Y-%m-%d') and date_format(#{accountEndDate}, '%Y-%m-%d')))
+    </select>
+    
+    <select id="selectDwsReinsuSettleBillByTradeId" parameterType="Long" resultMap="DwsReinsuSettleBillResult">
+        <include refid="selectDwsReinsuSettleBillVo"/>
+        where bill_no=(select bill_no from t_dws_reinsu_trade where id=#{tradeId})
+    </select>
+    
+    <select id="selectDwsReinsuSettleBillByTradeIds" parameterType="java.util.List" resultMap="DwsReinsuSettleBillResult">
+        <include refid="selectDwsReinsuSettleBillVo"/> where bill_no in (select bill_no from t_dws_reinsu_trade where id in 
+        <foreach item="tradeId" collection="tradeIds" open="(" separator="," close=")">#{tradeId}</foreach> group by bill_no)
+    </select>
+    
+    <insert id="insertBatchDwsReinsuSettleBill" useGeneratedKeys="true" keyProperty="id">
+        insert into t_dws_reinsu_settle_bill(bill_no, company_code, company_name, contract_code, contract_name, account_start_date, account_end_date, actual_start_date, actual_end_date, settle_trade_no, settle_date, fund_trade_no, acc_voucher_no, acc_voucher_date, exchange_rate, currency, confirm_status, confirm_date, confirmer, remark, is_del, create_by, update_by) values 
+        <foreach collection="dwsReinsuSettleBillList" item="item" separator=",">
+	        (#{item.billNo}, #{item.companyCode}, #{item.companyName}, #{item.contractCode}, #{item.contractName}, #{item.accountStartDate}, #{item.accountEndDate}, #{item.actualStartDate}, #{item.actualEndDate}, #{item.settleTradeNo}, #{item.settleDate}, #{item.fundTradeNo}, #{item.accVoucherNo}, #{item.accVoucherDate}, #{item.exchangeRate}, #{item.currency}, #{item.confirmStatus}, #{item.confirmDate}, #{item.confirmer}, #{item.remark}, #{item.isDel}, #{item.createBy}, #{item.updateBy})
+        </foreach>
+    </insert>
+    
+    <insert id="insertDwsReinsuSettleBill" parameterType="DwsReinsuSettleBillEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into t_dws_reinsu_settle_bill
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="billNo != null and billNo != ''">bill_no,</if>
+            <if test="companyCode != null and companyCode != ''">company_code,</if>
+            <if test="companyName != null and companyName != ''">company_name,</if>
+            <if test="contractCode != null and contractCode != ''">contract_code,</if>
+            <if test="contractName != null and contractName != ''">contract_name,</if>
+            <if test="accountStartDate != null">account_start_date,</if>
+            <if test="accountEndDate != null">account_end_date,</if>
+            <if test="actualStartDate != null">actual_start_date,</if>
+            <if test="actualEndDate != null">actual_end_date,</if>
+            <if test="settleTradeNo != null and settleTradeNo != ''">settle_trade_no,</if>
+            <if test="settleDate != null">settle_date,</if>
+            <if test="fundTradeNo != null">fund_trade_no,</if>
+            <if test="accVoucherNo != null">acc_voucher_no,</if>
+            <if test="accVoucherDate != null">acc_voucher_date,</if>
+            <if test="exchangeRate != null">exchange_rate,</if>
+            <if test="currency != null and currency != ''">currency,</if>
+            <if test="confirmStatus != null">confirm_status,</if>
+            <if test="confirmDate != null">confirm_date,</if>
+            <if test="confirmer != null">confirmer,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDel != null">is_del,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="billNo != null and billNo != ''">#{billNo},</if>
+            <if test="companyCode != null and companyCode != ''">#{companyCode},</if>
+            <if test="companyName != null and companyName != ''">#{companyName},</if>
+            <if test="contractCode != null and contractCode != ''">#{contractCode},</if>
+            <if test="contractName != null and contractName != ''">#{contractName},</if>
+            <if test="accountStartDate != null">#{accountStartDate},</if>
+            <if test="accountEndDate != null">#{accountEndDate},</if>
+            <if test="actualStartDate != null">#{actualStartDate},</if>
+            <if test="actualEndDate != null">#{actualEndDate},</if>
+            <if test="settleTradeNo != null and settleTradeNo != ''">#{settleTradeNo},</if>
+            <if test="settleDate != null">#{settleDate},</if>
+            <if test="fundTradeNo != null">#{fundTradeNo},</if>
+            <if test="accVoucherNo != null">#{accVoucherNo},</if>
+            <if test="accVoucherDate != null">#{accVoucherDate},</if>
+            <if test="exchangeRate != null">#{exchangeRate},</if>
+            <if test="currency != null and currency != ''">#{currency},</if>
+            <if test="confirmStatus != null">#{confirmStatus},</if>
+            <if test="confirmDate != null">#{confirmDate},</if>
+            <if test="confirmer != null">#{confirmer},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDwsReinsuSettleBill" parameterType="DwsReinsuSettleBillEntity">
+        update t_dws_reinsu_settle_bill
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="billNo != null and billNo != ''">bill_no = #{billNo},</if>
+            <if test="companyCode != null and companyCode != ''">company_code = #{companyCode},</if>
+            <if test="companyName != null and companyName != ''">company_name = #{companyName},</if>
+            <if test="contractCode != null and contractCode != ''">contract_code = #{contractCode},</if>
+            <if test="contractName != null and contractName != ''">contract_name = #{contractName},</if>
+            <if test="accountStartDate != null">account_start_date = #{accountStartDate},</if>
+            <if test="accountEndDate != null">account_end_date = #{accountEndDate},</if>
+            <if test="actualStartDate != null">actual_start_date = #{actualStartDate},</if>
+            <if test="actualEndDate != null">actual_end_date = #{actualEndDate},</if>
+            <if test="settleTradeNo != null and settleTradeNo != ''">settle_trade_no = #{settleTradeNo},</if>
+            <if test="settleDate != null">settle_date = #{settleDate},</if>
+            <if test="fundTradeNo != null and fundTradeNo != ''">fund_trade_no = #{fundTradeNo},</if>
+            <if test="accVoucherNo != null and accVoucherNo != ''">acc_voucher_no = #{accVoucherNo},</if>
+            <if test="accVoucherDate != null ">acc_voucher_date = #{accVoucherDate},</if>
+            <if test="exchangeRate != null">exchange_rate = #{exchangeRate},</if>
+            <if test="currency != null and currency != ''">currency = #{currency},</if>
+            <if test="confirmStatus != null">confirm_status = #{confirmStatus},</if>
+            confirm_date = #{confirmDate},
+            confirmer = #{confirmer},
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDel != null">is_del = #{isDel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteDwsReinsuSettleBillById" parameterType="Long">
+        delete from t_dws_reinsu_settle_bill where id = #{id}
+    </delete>
+
+    <delete id="deleteDwsReinsuSettleBillByIds" parameterType="String">
+        delete from t_dws_reinsu_settle_bill where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <resultMap type="DwsEastZbzdxxbDTO" id="DwsEastZbzdxxbResult">
+	    <result property="zdqq"    column="zdqq"    />
+	    <result property="zdzq"    column="zdzq"    />
+	    <result property="zbxgsdm"    column="zbxgsdm"    />
+	    <result property="zbxgsmc"    column="zbxgsmc"    />
+	    <result property="xnhtbz"    column="xnhtbz"    />
+	    <result property="zbxhthm"    column="zbxhthm"    />
+	    <result property="zbxhtmc"    column="zbxhtmc"    />
+	    <result property="jszt"    column="jszt"    />
+	    <result property="jsrq"    column="jsrq"    />
+	    <result property="hbdm"    column="hbdm"    />
+	    <result property="jshl"    column="jshl"    />
+	    <result property="zdjylsbh"    column="zdjylsbh"    />
+	    <result property="settleBillNo"    column="settle_bill_no"    />
+    </resultMap>
+    <select id="selectSettleBillAsZbzdxxb" parameterType="DwsReinsuSettleBillQuery" resultMap="DwsEastZbzdxxbResult">
+    	select date_format(tdrsb.account_start_date, '%Y%m%d') as zdqq, date_format(tdrsb.account_end_date, '%Y%m%d') as zdzq, tdrsb.company_code as zbxgsdm, tdrsb.company_name as zbxgsmc, 
+		tcc.cedeout_type as xnhtbz, tdrsb.contract_code as zbxhthm, tdrsb.contract_name as zbxhtmc, tdrsb.confirm_status as jszt, date_format(tdrsb.settle_date, '%Y%m%d') as jsrq, tdrsb.currency as hbdm, 
+		tdrsb.exchange_rate as jshl, tdrsb.settle_trade_no as zdjylsbh, tdrsb.bill_no as settle_bill_no from t_dws_reinsu_settle_bill tdrsb inner join ${params.mysqlBaseName}.t_cedeout_contract tcc on tdrsb.contract_code=tcc.contract_code 
+		where tdrsb.is_del=0 and tdrsb.confirm_status=#{confirmStatus} and tdrsb.settle_date &gt;= date_format(#{params.startDate}, '%Y-%m-%d') and tdrsb.settle_date &lt;= date_format(#{params.endDate}, '%Y-%m-%d') 
+		order by tdrsb.create_time
+    </select>
+
+    <select id="selectSettleBillAsPrpAccount" parameterType="DwsReinsuSettleBillQuery" resultType="DwsPrpAccountDTO">
+        select tdrsb.account_start_date as AccountingPeriodfrom, tdrsb.account_end_date as AccountingPeriodto, tdrsb.company_code as ReinsurerCode, tdrsb.company_name as ReinsurerName, tdrsb.contract_code as ReInsuranceContNo,
+        tdrsb.contract_name as ReInsuranceContName, tcc.commssion_rate as ReinsuranceCommssionRate, tdrsb.settle_date as PairingDate, tdrsb.exchange_rate as CurrentRate, tdrsb.bill_no as SettleBillNo
+        from t_dws_reinsu_settle_bill tdrsb inner join ${params.mysqlBaseName}.t_cedeout_contract tcc on tdrsb.contract_code=tcc.contract_code where tdrsb.is_del=0 and tdrsb.confirm_status=#{confirmStatus}
+        and tdrsb.settle_date &gt;= date_format(#{params.startDate}, '%Y-%m-%d') and tdrsb.settle_date &lt;= date_format(#{params.endDate}, '%Y-%m-%d') order by tdrsb.create_time
+    </select>
+</mapper>

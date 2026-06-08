@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.DwsEdorMapper">
+    
+    <resultMap type="DwsEdorEntity" id="DwsEdorResult">
+    	<result property="uniqueKey"    column="unique_key"    />
+        <result property="contNo"    column="cont_no"    />
+        <result property="polNo"    column="pol_no"    />
+        <result property="insuredNo"    column="insured_no"    />
+        <result property="edorAcceptNo"    column="edor_accept_no"    />
+        <result property="edorNo"    column="edor_no"    />
+        <result property="edorType"    column="edor_type"    />
+        <result property="edorAppType"    column="edor_app_type"    />
+        <result property="edorState"    column="edor_state"    />
+        <result property="edorMakeDate"    column="edor_make_date"    />
+        <result property="edorMakeTime"    column="edor_make_time"    />
+        <result property="edorGetMoney"    column="edor_get_money"    />
+        <result property="edorGetInterest"    column="edor_get_interest"    />
+        <result property="edorAppDate"    column="edor_app_date"    />
+        <result property="busiOccurDate"    column="busi_occur_date"    />
+        <result property="busiOccurTime"    column="busi_occur_time"    />
+        <result property="edorValidate"    column="edor_validate"    />
+        <result property="edorConfDate"    column="edor_conf_date"    />
+        <result property="edorConfTime"    column="edor_conf_time"    />
+        <result property="edorAppName"    column="edor_app_name"    />
+        <result property="edorStandbyFlag1"    column="edor_standby_flag1"    />
+        <result property="edorStandbyFlag2"    column="edor_standby_flag2"    />
+        <result property="edorStandbyFlag3"    column="edor_standby_flag3"    />
+        <result property="edorStandbyFlag4"    column="edor_standby_flag4"    />
+        <result property="edorStandbyFlag5"    column="edor_standby_flag5"    />
+    </resultMap>
+
+    <sql id="selectDwsEdorVo">
+        select unique_key, cont_no, pol_no, insured_no, edor_accept_no, edor_no, edor_type, edor_app_type, edor_state, edor_make_date, edor_make_time, edor_get_money, edor_get_interest, edor_app_date, busi_occur_date, busi_occur_time, edor_validate, edor_conf_date, edor_conf_time, edor_app_name, edor_standby_flag1, edor_standby_flag2, edor_standby_flag3, edor_standby_flag4, edor_standby_flag5 from v_dws_edor
+    </sql>
+
+    <select id="selectDwsEdorList" parameterType="DwsEdorEntity" resultMap="DwsEdorResult">
+        <include refid="selectDwsEdorVo"/>
+        <where>
+        	<if test="uniqueKey != null  and uniqueKey != ''"> and unique_key = #{uniqueKey}</if>
+            <if test="contNo != null  and contNo != ''"> and cont_no = #{contNo}</if>
+            <if test="polNo != null  and polNo != ''"> and pol_no = #{polNo}</if>
+            <if test="insuredNo != null  and insuredNo != ''"> and insured_no = #{insuredNo}</if>
+            <if test="edorAcceptNo != null  and edorAcceptNo != ''"> and edor_accept_no = #{edorAcceptNo}</if>
+            <if test="edorNo != null  and edorNo != ''"> and edor_no = #{edorNo}</if>
+            <if test="edorType != null  and edorType != ''"> and edor_type = #{edorType}</if>
+            <if test="edorAppType != null  and edorAppType != ''"> and edor_app_type = #{edorAppType}</if>
+            <if test="edorState != null  and edorState != ''"> and edor_state = #{edorState}</if>
+            <if test="edorMakeDate != null "> and edor_make_date = #{edorMakeDate}</if>
+            <if test="edorMakeTime != null  and edorMakeTime != ''"> and edor_make_time = #{edorMakeTime}</if>
+            <if test="edorGetMoney != null "> and edor_get_money = #{edorGetMoney}</if>
+            <if test="edorGetInterest != null "> and edor_get_interest = #{edorGetInterest}</if>
+            <if test="edorAppDate != null "> and edor_app_date = #{edorAppDate}</if>
+            <if test="busiOccurDate != null "> and busi_occur_date = #{busiOccurDate}</if>
+            <if test="busiOccurTime != null "> and busi_occur_time = #{busiOccurTime}</if>
+            <if test="edorValidate != null "> and edor_validate = #{edorValidate}</if>
+            <if test="edorConfDate != null "> and edor_conf_date = #{edorConfDate}</if>
+            <if test="edorConfTime != null  and edorConfTime != ''"> and edor_conf_time = #{edorConfTime}</if>
+            <if test="edorAppName != null  and edorAppName != ''"> and edor_app_name like concat('%', #{edorAppName}, '%')</if>
+            <if test="edorStandbyFlag1 != null and edorStandbyFlag1 != ''"> and edor_standby_flag1 = #{edorStandbyFlag1}</if>
+            <if test="edorStandbyFlag2 != null and edorStandbyFlag2 != ''"> and edor_standby_flag2 = #{edorStandbyFlag2}</if>
+            <if test="edorStandbyFlag3 != null and edorStandbyFlag3 != ''"> and edor_standby_flag3 = #{edorStandbyFlag3}</if>
+            <if test="edorStandbyFlag4 != null and edorStandbyFlag4 != ''"> and edor_standby_flag4 = #{edorStandbyFlag4}</if>
+            <if test="edorStandbyFlag5 != null and edorStandbyFlag5 != ''"> and edor_standby_flag5 = #{edorStandbyFlag5}</if>
+			<if test="params.startDate != null">
+			    and edor_make_date &gt;= date_format(#{params.startDate}, '%Y-%m-%d')
+			</if>
+            <if test="params.endDate != null">
+            	and edor_make_date &lt;= date_format(#{params.endDate}, '%Y-%m-%d')
+            </if>
+            <if test="params.edorTypes != null and params.edorTypes.size > 0">
+                and edor_type in
+                <foreach item="edorType" collection="params.edorTypes" open="(" separator="," close=")">
+                	#{edorType}
+                </foreach>
+            </if>
+        </where>
+        order by edor_make_date, edor_make_time
+    </select>
+</mapper>

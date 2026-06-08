@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.CedeoutContractTrackMapper">
+    
+    <resultMap type="CedeoutContractTrackEntity" id="CedeoutContractTrackResult">
+        <result property="trackId"    column="track_id"    />
+        <result property="id"    column="id"    />
+        <result property="batchNo"    column="batch_no"    />
+        <result property="version"    column="version"    />
+        <result property="companyCode"    column="company_code"    />
+        <result property="contractCode"    column="contract_code"    />
+        <result property="contractNo"    column="contract_no"    />
+        <result property="contractName"    column="contract_name"    />
+        <result property="contractAbbr"    column="contract_abbr"    />
+        <result property="signDate"    column="sign_date"    />
+        <result property="effectiveDate"    column="effective_date"    />
+        <result property="expiredDate"    column="expired_date"    />
+        <result property="contractType"    column="contract_type"    />
+        <result property="mainContractCode"    column="main_contract_code"    />
+        <result property="cedeoutType"    column="cedeout_type"    />
+        <result property="contractClass"    column="contract_class"    />
+        <result property="contractAttr"    column="contract_attr"    />
+        <result property="commssionRate"    column="commssion_rate"    />
+        <result property="filePath"    column="file_path"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectCedeoutContractTrackVo">
+        select track_id, id, batch_no, version, company_code, contract_code, contract_no, contract_name, contract_abbr, sign_date, effective_date, expired_date, contract_type, main_contract_code, cedeout_type, contract_class, contract_attr, commssion_rate, file_path, status, remark, is_del, create_by, create_time, update_by, update_time from t_cedeout_contract_track
+    </sql>
+
+    <select id="selectCedeoutContractTrackList" parameterType="CedeoutContractTrackQuery" resultMap="CedeoutContractTrackResult">
+        <include refid="selectCedeoutContractTrackVo"/>
+        <where>  
+            <if test="batchNo != null  and batchNo != ''"> and batch_no = #{batchNo}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="companyCode != null  and companyCode != ''"> and company_code = #{companyCode}</if>
+            <if test="contractCode != null  and contractCode != ''"> and contract_code = #{contractCode}</if>
+            <if test="contractNo != null  and contractNo != ''"> and contract_no = #{contractNo}</if>
+            <if test="contractName != null  and contractName != ''"> and contract_name like concat('%', #{contractName}, '%')</if>
+            <if test="contractAbbr != null  and contractAbbr != ''"> and contract_abbr = #{contractAbbr}</if>
+            <if test="signDate != null "> and sign_date = #{signDate}</if>
+            <if test="effectiveDate != null "> and effective_date = #{effectiveDate}</if>
+            <if test="expiredDate != null "> and expired_date = #{expiredDate}</if>
+            <if test="contractType != null "> and contract_type = #{contractType}</if>
+            <if test="mainContractCode != null "> and main_contract_code = #{mainContractCode}</if>
+            <if test="cedeoutType != null "> and cedeout_type = #{cedeoutType}</if>
+            <if test="contractClass != null  and contractClass != ''"> and contract_class = #{contractClass}</if>
+            <if test="contractAttr != null  and contractAttr != ''"> and contract_attr = #{contractAttr}</if>
+            <if test="commssionRate != null "> and commssion_rate = #{commssionRate}</if>
+            <if test="filePath != null  and filePath != ''"> and file_path = #{filePath}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="isDel != null "> and is_del = #{isDel}</if>
+        </where>
+    </select>
+    
+    <select id="selectCedeoutContractTrackByTrackId" parameterType="Long" resultMap="CedeoutContractTrackResult">
+        <include refid="selectCedeoutContractTrackVo"/>
+        where track_id = #{trackId}
+    </select>
+        
+    <insert id="insertCedeoutContractTrack" parameterType="CedeoutContractTrackEntity" useGeneratedKeys="true" keyProperty="trackId">
+        insert into t_cedeout_contract_track
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="batchNo != null and batchNo != ''">batch_no,</if>
+            <if test="version != null">version,</if>
+            <if test="companyCode != null and companyCode != ''">company_code,</if>
+            <if test="contractCode != null and contractCode != ''">contract_code,</if>
+            <if test="contractNo != null">contract_no,</if>
+            <if test="contractName != null">contract_name,</if>
+            <if test="contractAbbr != null">contract_abbr,</if>
+            <if test="signDate != null">sign_date,</if>
+            <if test="effectiveDate != null">effective_date,</if>
+            <if test="expiredDate != null">expired_date,</if>
+            <if test="contractType != null">contract_type,</if>
+            <if test="mainContractCode != null">main_contract_code,</if>
+            <if test="cedeoutType != null">cedeout_type,</if>
+            <if test="contractClass != null">contract_class,</if>
+            <if test="contractAttr != null">contract_attr,</if>
+            <if test="commssionRate != null">commssion_rate,</if>
+            <if test="filePath != null">file_path,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDel != null">is_del,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="batchNo != null and batchNo != ''">#{batchNo},</if>
+            <if test="version != null">#{version},</if>
+            <if test="companyCode != null and companyCode != ''">#{companyCode},</if>
+            <if test="contractCode != null and contractCode != ''">#{contractCode},</if>
+            <if test="contractNo != null">#{contractNo},</if>
+            <if test="contractName != null">#{contractName},</if>
+            <if test="contractAbbr != null">#{contractAbbr},</if>
+            <if test="signDate != null">#{signDate},</if>
+            <if test="effectiveDate != null">#{effectiveDate},</if>
+            <if test="expiredDate != null">#{expiredDate},</if>
+            <if test="contractType != null">#{contractType},</if>
+            <if test="mainContractCode != null">#{mainContractCode},</if>
+            <if test="cedeoutType != null">#{cedeoutType},</if>
+            <if test="contractClass != null">#{contractClass},</if>
+            <if test="contractAttr != null">#{contractAttr},</if>
+            <if test="commssionRate != null">#{commssionRate},</if>
+            <if test="filePath != null">#{filePath},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCedeoutContractTrack" parameterType="CedeoutContractTrackEntity">
+        update t_cedeout_contract_track
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="id != null">id = #{id},</if>
+            <if test="batchNo != null and batchNo != ''">batch_no = #{batchNo},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="companyCode != null and companyCode != ''">company_code = #{companyCode},</if>
+            <if test="contractCode != null and contractCode != ''">contract_code = #{contractCode},</if>
+            <if test="contractNo != null">contract_no = #{contractNo},</if>
+            <if test="contractName != null">contract_name = #{contractName},</if>
+            <if test="contractAbbr != null">contract_abbr = #{contractAbbr},</if>
+            <if test="signDate != null">sign_date = #{signDate},</if>
+            <if test="effectiveDate != null">effective_date = #{effectiveDate},</if>
+            <if test="expiredDate != null">expired_date = #{expiredDate},</if>
+            <if test="contractType != null">contract_type = #{contractType},</if>
+            <if test="mainContractCode != null">main_contract_code = #{mainContractCode},</if>
+            <if test="cedeoutType != null">cedeout_type = #{cedeoutType},</if>
+            <if test="contractClass != null">contract_class = #{contractClass},</if>
+            <if test="contractAttr != null">contract_attr = #{contractAttr},</if>
+            <if test="commssionRate != null">commssion_rate = #{commssionRate},</if>
+            <if test="filePath != null">file_path = #{filePath},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDel != null">is_del = #{isDel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where track_id = #{trackId}
+    </update>
+
+    <delete id="deleteCedeoutContractTrackByTrackId" parameterType="Long">
+        delete from t_cedeout_contract_track where track_id = #{trackId}
+    </delete>
+
+    <delete id="deleteCedeoutContractTrackByTrackIds" parameterType="String">
+        delete from t_cedeout_contract_track where track_id in 
+        <foreach item="trackId" collection="array" open="(" separator="," close=")">
+            #{trackId}
+        </foreach>
+    </delete>
+</mapper>

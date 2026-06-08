@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.DwsEastZbcpxxbMapper">
+    
+    <resultMap type="DwsEastZbcpxxbEntity" id="DwsEastZbcpxxbResult">
+        <result property="id"    column="ID"    />
+        <result property="lsh"    column="LSH"    />
+        <result property="bxjgdm"    column="BXJGDM"    />
+        <result property="bxjgmc"    column="BXJGMC"    />
+        <result property="zbxhthm"    column="ZBXHTHM"    />
+        <result property="zbxhtmc"    column="ZBXHTMC"    />
+        <result property="htfylx"    column="HTFYLX"    />
+        <result property="zbxfyzhth"    column="ZBXFYZHTH"    />
+        <result property="xzbm"    column="XZBM"    />
+        <result property="xzjc"    column="XZJC"    />
+        <result property="tgxz"    column="TGXZ"    />
+        <result property="xl"    column="XL"    />
+        <result property="zrdm"    column="ZRDM"    />
+        <result property="zrmc"    column="ZRMC"    />
+        <result property="zbxgsdm"    column="ZBXGSDM"    />
+        <result property="zbxgsmc"    column="ZBXGSMC"    />
+        <result property="fbxh"    column="FBXH"    />
+        <result property="fbfs"    column="FBFS"    />
+        <result property="bxqxlx"    column="BXQXLX"    />
+        <result property="zle"    column="ZLE"    />
+        <result property="zlbl"    column="ZLBL"    />
+        <result property="fbbl"    column="FBBL"    />
+        <result property="zbrcyfebl"    column="ZBRCYFEBL"    />
+        <result property="cjrq"    column="CJRQ"    />
+        <result property="sjbspch"    column="SJBSPCH"    />
+        <result property="managecom"    column="MANAGECOM"    />
+        <result property="reportYear"    column="REPORT_YEAR"    />
+        <result property="reportMonth"    column="REPORT_MONTH"    />
+        <result property="accountPeriod"    column="ACCOUNT_PERIOD"    />
+        <result property="dataSource"    column="DATA_SOURCE"    />
+        <result property="pushStatus"    column="PUSH_STATUS"    />
+        <result property="pushDate"    column="PUSH_DATE"    />
+        <result property="pushBy"    column="PUSH_BY"    />
+        <result property="remark"    column="REMARK"    />
+        <result property="isDel"    column="IS_DEL"    />
+        <result property="createBy"    column="CREATE_BY"    />
+        <result property="createTime"    column="CREATE_TIME"    />
+        <result property="updateBy"    column="UPDATE_BY"    />
+        <result property="updateTime"    column="UPDATE_TIME"    />
+    </resultMap>
+
+    <sql id="selectDwsEastZbcpxxbVo">
+        select ID, LSH, BXJGDM, BXJGMC, ZBXHTHM, ZBXHTMC, HTFYLX, ZBXFYZHTH, XZBM, XZJC, TGXZ, XL, ZRDM, ZRMC, ZBXGSDM, ZBXGSMC, FBXH, FBFS, BXQXLX, ZLE, ZLBL, FBBL, ZBRCYFEBL, CJRQ, SJBSPCH, MANAGECOM, REPORT_YEAR, REPORT_MONTH, ACCOUNT_PERIOD, DATA_SOURCE, PUSH_STATUS, PUSH_DATE, PUSH_BY, REMARK, IS_DEL, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME from T_DWS_EAST_ZBCPXXB
+    </sql>
+
+    <select id="selectDwsEastZbcpxxbList" parameterType="DwsEastZbcpxxbQuery" resultMap="DwsEastZbcpxxbResult">
+        <include refid="selectDwsEastZbcpxxbVo"/>
+        <where>  
+            <if test="lsh != null  and lsh != ''"> and LSH = #{lsh}</if>
+            <if test="bxjgdm != null  and bxjgdm != ''"> and BXJGDM = #{bxjgdm}</if>
+            <if test="bxjgmc != null  and bxjgmc != ''"> and BXJGMC = #{bxjgmc}</if>
+            <if test="zbxhthm != null  and zbxhthm != ''"> and ZBXHTHM = #{zbxhthm}</if>
+            <if test="zbxhtmc != null  and zbxhtmc != ''"> and ZBXHTMC = #{zbxhtmc}</if>
+            <if test="htfylx != null  and htfylx != ''"> and HTFYLX = #{htfylx}</if>
+            <if test="zbxfyzhth != null  and zbxfyzhth != ''"> and ZBXFYZHTH = #{zbxfyzhth}</if>
+            <if test="xzbm != null  and xzbm != ''"> and XZBM = #{xzbm}</if>
+            <if test="xzjc != null  and xzjc != ''"> and XZJC = #{xzjc}</if>
+            <if test="tgxz != null  and tgxz != ''"> and TGXZ = #{tgxz}</if>
+            <if test="xl != null  and xl != ''"> and XL = #{xl}</if>
+            <if test="zrdm != null  and zrdm != ''"> and ZRDM = #{zrdm}</if>
+            <if test="zrmc != null  and zrmc != ''"> and ZRMC = #{zrmc}</if>
+            <if test="zbxgsdm != null  and zbxgsdm != ''"> and ZBXGSDM = #{zbxgsdm}</if>
+            <if test="zbxgsmc != null  and zbxgsmc != ''"> and ZBXGSMC = #{zbxgsmc}</if>
+            <if test="fbxh != null  and fbxh != ''"> and FBXH = #{fbxh}</if>
+            <if test="fbfs != null  and fbfs != ''"> and FBFS = #{fbfs}</if>
+            <if test="bxqxlx != null  and bxqxlx != ''"> and BXQXLX = #{bxqxlx}</if>
+            <if test="zle != null "> and ZLE = #{zle}</if>
+            <if test="zlbl != null "> and ZLBL = #{zlbl}</if>
+            <if test="fbbl != null "> and FBBL = #{fbbl}</if>
+            <if test="zbrcyfebl != null "> and ZBRCYFEBL = #{zbrcyfebl}</if>
+            <if test="cjrq != null  and cjrq != ''"> and CJRQ = #{cjrq}</if>
+            <if test="sjbspch != null  and sjbspch != ''"> and SJBSPCH = #{sjbspch}</if>
+            <if test="managecom != null  and managecom != ''"> and MANAGECOM = #{managecom}</if>
+            <if test="reportYear != null "> and REPORT_YEAR = #{reportYear}</if>
+            <if test="reportMonth != null "> and REPORT_MONTH = #{reportMonth}</if>
+            <if test="accountPeriod != null  and accountPeriod != ''"> and ACCOUNT_PERIOD = #{accountPeriod}</if>
+            <if test="dataSource != null "> and DATA_SOURCE = #{dataSource}</if>
+            <if test="pushStatus != null "> and PUSH_STATUS = #{pushStatus}</if>
+            <if test="pushDate != null "> and PUSH_DATE = date_format(#{pushDate}, '%Y-%m-%d')</if>
+            <if test="pushBy != null  and pushBy != ''"> and PUSH_BY = #{pushBy}</if>
+            and IS_DEL = 0
+        </where>
+        order by LSH
+    </select>
+    
+    <select id="selectDwsEastZbcpxxbById" parameterType="Long" resultMap="DwsEastZbcpxxbResult">
+        <include refid="selectDwsEastZbcpxxbVo"/>
+        where ID = #{id}
+    </select>
+    
+    <select id="selectDwsEastZbcpxxbListByIds" parameterType="String" resultMap="DwsEastZbcpxxbResult">
+        <include refid="selectDwsEastZbcpxxbVo"/> where IS_DEL = 0 and ID in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+    
+    <select id="selectDwsEastZbcpxxbExists" parameterType="DwsEastZbcpxxbQuery" resultType="java.lang.Integer">
+        select count(*) from T_DWS_EAST_ZBCPXXB where IS_DEL = 0 and REPORT_YEAR = #{reportYear} and REPORT_MONTH = #{reportMonth}
+    </select>
+    
+    <select id="selectAnnualReportShouldPushStatus" resultType="java.lang.Integer">
+		select (case when notPushedCount>=0 and alreadyPushedCount=0 then 0 when notPushedCount>0 and alreadyPushedCount>0 then 1 else 2 end) as PUSH_STATUS 
+		from (select ifnull(sum(if(PUSH_STATUS = 0, TOTAL, 0)), 0) as notPushedCount, ifnull(sum(if(PUSH_STATUS = 1, TOTAL, 0)),0) as alreadyPushedCount 
+		from (select PUSH_STATUS, count(*) as TOTAL from T_DWS_EAST_ZBCPXXB where IS_DEL=0 and REPORT_YEAR=#{reportYear} group by PUSH_STATUS)v )t 
+    </select>
+    
+    <resultMap type="String" id="DwsEastZbcpxxbLshResult">
+        <result property="lsh"    column="LSH"    />
+    </resultMap>
+    <select id="selectPushBeforeCheckEmpty" resultMap="DwsEastZbcpxxbLshResult">
+        select LSH from T_DWS_EAST_ZBCPXXB where id in <foreach item="id" collection="array" open="(" separator="," close=")">#{id}</foreach> 
+        and (LSH is null or BXJGDM is null or BXJGMC is null or ZBXHTHM is null or ZBXHTMC is null or HTFYLX is null or ZBXFYZHTH is null or XZBM is null or XZJC is null or TGXZ is null or XL is null or ZRDM is null or ZRMC is null or ZBXGSDM is null or ZBXGSMC is null or FBXH is null or FBFS is null or BXQXLX is null or ZLE is null or ZLBL is null or FBBL is null or ZBRCYFEBL is null or CJRQ is null or SJBSPCH is null or MANAGECOM is null)
+	</select>
+    
+    <insert id="insertDwsEastZbcpxxb" parameterType="DwsEastZbcpxxbEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into T_DWS_EAST_ZBCPXXB
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="lsh != null and lsh != ''">LSH,</if>
+            <if test="bxjgdm != null">BXJGDM,</if>
+            <if test="bxjgmc != null">BXJGMC,</if>
+            <if test="zbxhthm != null">ZBXHTHM,</if>
+            <if test="zbxhtmc != null">ZBXHTMC,</if>
+            <if test="htfylx != null">HTFYLX,</if>
+            <if test="zbxfyzhth != null">ZBXFYZHTH,</if>
+            <if test="xzbm != null">XZBM,</if>
+            <if test="xzjc != null">XZJC,</if>
+            <if test="tgxz != null">TGXZ,</if>
+            <if test="xl != null">XL,</if>
+            <if test="zrdm != null">ZRDM,</if>
+            <if test="zrmc != null">ZRMC,</if>
+            <if test="zbxgsdm != null">ZBXGSDM,</if>
+            <if test="zbxgsmc != null">ZBXGSMC,</if>
+            <if test="fbxh != null">FBXH,</if>
+            <if test="fbfs != null">FBFS,</if>
+            <if test="bxqxlx != null">BXQXLX,</if>
+            <if test="zle != null">ZLE,</if>
+            <if test="zlbl != null">ZLBL,</if>
+            <if test="fbbl != null">FBBL,</if>
+            <if test="zbrcyfebl != null">ZBRCYFEBL,</if>
+            <if test="cjrq != null">CJRQ,</if>
+            <if test="sjbspch != null">SJBSPCH,</if>
+            <if test="managecom != null">MANAGECOM,</if>
+            <if test="reportYear != null">REPORT_YEAR,</if>
+            <if test="reportMonth != null">REPORT_MONTH,</if>
+            <if test="accountPeriod != null">ACCOUNT_PERIOD,</if>
+            <if test="dataSource != null">DATA_SOURCE,</if>
+            <if test="pushStatus != null">PUSH_STATUS,</if>
+            <if test="pushDate != null">PUSH_DATE,</if>
+            <if test="pushBy != null">PUSH_BY,</if>
+            <if test="remark != null">REMARK,</if>
+            <if test="isDel != null">IS_DEL,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="updateBy != null">UPDATE_BY,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="lsh != null and lsh != ''">#{lsh},</if>
+            <if test="bxjgdm != null">#{bxjgdm},</if>
+            <if test="bxjgmc != null">#{bxjgmc},</if>
+            <if test="zbxhthm != null">#{zbxhthm},</if>
+            <if test="zbxhtmc != null">#{zbxhtmc},</if>
+            <if test="htfylx != null">#{htfylx},</if>
+            <if test="zbxfyzhth != null">#{zbxfyzhth},</if>
+            <if test="xzbm != null">#{xzbm},</if>
+            <if test="xzjc != null">#{xzjc},</if>
+            <if test="tgxz != null">#{tgxz},</if>
+            <if test="xl != null">#{xl},</if>
+            <if test="zrdm != null">#{zrdm},</if>
+            <if test="zrmc != null">#{zrmc},</if>
+            <if test="zbxgsdm != null">#{zbxgsdm},</if>
+            <if test="zbxgsmc != null">#{zbxgsmc},</if>
+            <if test="fbxh != null">#{fbxh},</if>
+            <if test="fbfs != null">#{fbfs},</if>
+            <if test="bxqxlx != null">#{bxqxlx},</if>
+            <if test="zle != null">#{zle},</if>
+            <if test="zlbl != null">#{zlbl},</if>
+            <if test="fbbl != null">#{fbbl},</if>
+            <if test="zbrcyfebl != null">#{zbrcyfebl},</if>
+            <if test="cjrq != null">#{cjrq},</if>
+            <if test="sjbspch != null">#{sjbspch},</if>
+            <if test="managecom != null">#{managecom},</if>
+            <if test="reportYear != null">#{reportYear},</if>
+            <if test="reportMonth != null">#{reportMonth},</if>
+            <if test="accountPeriod != null">#{accountPeriod},</if>
+            <if test="dataSource != null">#{dataSource},</if>
+            <if test="pushStatus != null">#{pushStatus},</if>
+            <if test="pushDate != null">#{pushDate},</if>
+            <if test="pushBy != null">#{pushBy},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+    
+    <insert id="insertBatchDwsEastZbcpxxb" parameterType="java.util.List" useGeneratedKeys="true" keyProperty="id">
+    	insert into T_DWS_EAST_ZBCPXXB(LSH, BXJGDM, BXJGMC, ZBXHTHM, ZBXHTMC, HTFYLX, ZBXFYZHTH, XZBM, XZJC, TGXZ, XL, ZRDM, ZRMC, ZBXGSDM, ZBXGSMC, FBXH, FBFS, BXQXLX, ZLE, ZLBL, FBBL, ZBRCYFEBL, CJRQ, SJBSPCH, MANAGECOM, REPORT_YEAR, REPORT_MONTH, ACCOUNT_PERIOD, DATA_SOURCE, PUSH_STATUS, PUSH_DATE, PUSH_BY, REMARK, CREATE_BY, CREATE_TIME, UPDATE_BY, UPDATE_TIME)values
+    	<foreach collection="list" index="index" item="item" separator=",">
+        	(#{item.lsh}, #{item.bxjgdm}, #{item.bxjgmc}, #{item.zbxhthm}, #{item.zbxhtmc}, #{item.htfylx}, #{item.zbxfyzhth}, #{item.xzbm}, #{item.xzjc}, #{item.tgxz}, #{item.xl}, #{item.zrdm}, #{item.zrmc}, #{item.zbxgsdm}, #{item.zbxgsmc}, #{item.fbxh}, #{item.fbfs}, #{item.bxqxlx}, #{item.zle}, #{item.zlbl}, #{item.fbbl}, #{item.zbrcyfebl}, #{item.cjrq}, #{item.sjbspch}, #{item.managecom}, #{item.reportYear}, #{item.reportMonth}, #{item.accountPeriod}, #{item.dataSource}, #{item.pushStatus}, #{item.pushDate}, #{item.pushBy}, #{item.remark}, #{item.createBy}, #{item.createTime}, #{item.updateBy}, #{item.updateTime})
+        </foreach>
+    </insert>
+
+    <update id="updateDwsEastZbcpxxb" parameterType="DwsEastZbcpxxbEntity">
+        update T_DWS_EAST_ZBCPXXB
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="lsh != null and lsh != ''">LSH = #{lsh},</if>
+            <if test="bxjgdm != null">BXJGDM = #{bxjgdm},</if>
+            <if test="bxjgmc != null">BXJGMC = #{bxjgmc},</if>
+            <if test="zbxhthm != null">ZBXHTHM = #{zbxhthm},</if>
+            <if test="zbxhtmc != null">ZBXHTMC = #{zbxhtmc},</if>
+            <if test="htfylx != null">HTFYLX = #{htfylx},</if>
+            <if test="zbxfyzhth != null">ZBXFYZHTH = #{zbxfyzhth},</if>
+            <if test="xzbm != null">XZBM = #{xzbm},</if>
+            <if test="xzjc != null">XZJC = #{xzjc},</if>
+            <if test="tgxz != null">TGXZ = #{tgxz},</if>
+            <if test="xl != null">XL = #{xl},</if>
+            <if test="zrdm != null">ZRDM = #{zrdm},</if>
+            <if test="zrmc != null">ZRMC = #{zrmc},</if>
+            <if test="zbxgsdm != null">ZBXGSDM = #{zbxgsdm},</if>
+            <if test="zbxgsmc != null">ZBXGSMC = #{zbxgsmc},</if>
+            <if test="fbxh != null">FBXH = #{fbxh},</if>
+            <if test="fbfs != null">FBFS = #{fbfs},</if>
+            <if test="bxqxlx != null">BXQXLX = #{bxqxlx},</if>
+            <if test="zle != null">ZLE = #{zle},</if>
+            <if test="zlbl != null">ZLBL = #{zlbl},</if>
+            <if test="fbbl != null">FBBL = #{fbbl},</if>
+            <if test="zbrcyfebl != null">ZBRCYFEBL = #{zbrcyfebl},</if>
+            <if test="cjrq != null">CJRQ = #{cjrq},</if>
+            <if test="sjbspch != null">SJBSPCH = #{sjbspch},</if>
+            <if test="managecom != null">MANAGECOM = #{managecom},</if>
+            <if test="reportYear != null">REPORT_YEAR = #{reportYear},</if>
+            <if test="reportMonth != null">REPORT_MONTH = #{reportMonth},</if>
+            <if test="accountPeriod != null">ACCOUNT_PERIOD = #{accountPeriod},</if>
+            <if test="dataSource != null">DATA_SOURCE = #{dataSource},</if>
+            <if test="pushStatus != null">PUSH_STATUS = #{pushStatus},</if>
+            <if test="pushDate != null">PUSH_DATE = #{pushDate},</if>
+            <if test="pushBy != null">PUSH_BY = #{pushBy},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+            <if test="isDel != null">IS_DEL = #{isDel},</if>
+            <if test="createBy != null">CREATE_BY = #{createBy},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="updateBy != null">UPDATE_BY = #{updateBy},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+        </trim>
+        where ID = #{id}
+    </update>
+
+	<update id="updateDwsEastZbcpxxbPushStatus">
+        update T_DWS_EAST_ZBCPXXB set PUSH_STATUS = #{pushStatus}, PUSH_BY = #{pushBy}, PUSH_DATE = now() where ID in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+        	#{id}
+        </foreach>
+    </update>
+    
+    <delete id="deleteDwsEastZbcpxxbById" parameterType="Long">
+        delete from T_DWS_EAST_ZBCPXXB where ID = #{id}
+    </delete>
+
+    <delete id="deleteDwsEastZbcpxxbByIds" parameterType="String">
+        delete from T_DWS_EAST_ZBCPXXB where ID in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

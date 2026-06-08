@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.DwsEdorLabelMapper">
+    
+    <resultMap type="DwsEdorLabelEntity" id="DwsEdorLabelResult">
+    	<result property="id"    column="id"    />
+        <result property="uniqueKey"    column="unique_key"    />
+    	<result property="batchNo"    column="batch_no"    />
+        <result property="contNo"    column="cont_no"    />
+        <result property="polNo"    column="pol_no"    />
+        <result property="insuredNo"    column="insured_no"    />
+        <result property="edorAcceptNo"    column="edor_accept_no"    />
+        <result property="edorNo"    column="edor_no"    />
+        <result property="edorType"    column="edor_type"    />
+        <result property="edorAppType"    column="edor_app_type"    />
+        <result property="edorState"    column="edor_state"    />
+        <result property="edorGetMoney"    column="edor_get_money"    />
+        <result property="edorGetInterest"    column="edor_get_interest"    />
+        <result property="edorMakeDate"    column="edor_make_date"    />
+        <result property="edorMakeTime"    column="edor_make_time"    />
+        <result property="edorAppDate"    column="edor_app_date"    />
+        <result property="busiOccurDate"    column="busi_occur_date"    />
+        <result property="busiOccurTime"    column="busi_occur_time"    />
+        <result property="edorValidate"    column="edor_validate"    />
+        <result property="edorConfDate"    column="edor_conf_date"    />
+        <result property="edorConfTime"    column="edor_conf_time"    />
+        <result property="edorAppName"    column="edor_app_name"    />
+        <result property="edorStandbyFlag1"    column="edor_standby_flag1"    />
+        <result property="edorStandbyFlag2"    column="edor_standby_flag2"    />
+        <result property="edorStandbyFlag3"    column="edor_standby_flag3"    />
+        <result property="edorStandbyFlag4"    column="edor_standby_flag4"    />
+        <result property="edorStandbyFlag5"    column="edor_standby_flag5"    />
+        <result property="handleStatus"    column="handle_status"    />
+        <result property="handleDate"    column="handle_date"    />
+        <result property="handleErrorNum"    column="handle_error_num"    />
+        <result property="handleErrorMsg"    column="handle_error_msg"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectDwsEdorLabelVo">
+        select id, unique_key, batch_no, cont_no, pol_no, insured_no, edor_accept_no, edor_no, edor_type, edor_app_type, edor_state, edor_get_money, edor_get_interest, edor_make_date, edor_make_time, edor_app_date, busi_occur_date, busi_occur_time, edor_validate, edor_conf_date, edor_conf_time, edor_app_name, edor_standby_flag1, edor_standby_flag2, edor_standby_flag3, edor_standby_flag4, edor_standby_flag5, handle_status, handle_date, handle_error_num, handle_error_msg, status, remark, is_del, create_by, create_time, update_by, update_time from t_dws_edor_label
+    </sql>
+
+    <select id="selectDwsEdorLabelList" parameterType="DwsEdorLabelEntity" resultMap="DwsEdorLabelResult">
+        <include refid="selectDwsEdorLabelVo"/> where is_del = 0 and status = 0
+        <if test="handleStatus != null"> and handle_status = #{handleStatus}</if>
+        <if test="batchNo != null and batchNo != ''"> and batch_no = #{batchNo}</if>
+        <if test="params.edorTypes != null and params.edorTypes.size > 0">
+            and edor_type in
+            <foreach item="edorType" collection="params.edorTypes" open="(" separator="," close=")">
+            	#{edorType}
+            </foreach>
+        </if>
+        order by busi_occur_time, edor_accept_no
+        <if test="params.limit != null">limit #{params.limit}</if>
+    </select>
+    
+    <insert id="insertBatchDwsEdorLabel" parameterType="DwsEdorLabelEntity" useGeneratedKeys="true" keyProperty="id">
+    	insert into t_dws_edor_label(unique_key, batch_no, cont_no, pol_no, insured_no, edor_accept_no, edor_no, edor_type, edor_app_type, edor_state, edor_get_money, edor_get_interest, edor_make_date, edor_make_time, edor_app_date, busi_occur_date, busi_occur_time, edor_validate, edor_conf_date, edor_conf_time, edor_app_name, edor_standby_flag1, edor_standby_flag2, edor_standby_flag3, edor_standby_flag4, edor_standby_flag5)
+		select unique_key, #{batchNo} as batch_no, cont_no, pol_no, insured_no, edor_accept_no, edor_no, edor_type, edor_app_type, edor_state, edor_get_money, edor_get_interest, edor_make_date, edor_make_time, edor_app_date, busi_occur_date, busi_occur_time, edor_validate, edor_conf_date, edor_conf_time, edor_app_name, edor_standby_flag1, edor_standby_flag2, edor_standby_flag3, edor_standby_flag4, edor_standby_flag5 from v_dws_edor v
+		where not exists(select 1 from t_dws_edor_label l where l.unique_key = v.unique_key)
+		<if test="params.startDate != null">
+            and edor_make_date &gt;= date_format(#{params.startDate}, '%Y-%m-%d')
+        </if>
+    </insert>
+    
+</mapper>

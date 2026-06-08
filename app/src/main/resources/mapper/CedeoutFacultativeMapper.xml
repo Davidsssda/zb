@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.CedeoutFacultativeMapper">
+    
+    <resultMap type="CedeoutFacultativeEntity" id="CedeoutFacultativeResult">
+        <result property="id"    column="id"    />
+        <result property="batchNo"    column="batch_no"    />
+        <result property="version"    column="version"    />
+        <result property="insuredNo"    column="insured_no"    />
+        <result property="insuredName"    column="insured_name"    />
+        <result property="contNo"    column="cont_no"    />
+        <result property="riskCode"    column="risk_code"    />
+        <result property="getDutyCode"    column="get_duty_code"    />
+        <result property="liabilityCode"    column="liability_code"    />
+        <result property="coreConclusion"    column="core_conclusion"    />
+        <result property="programmeCode"    column="programme_code"    />
+        <result property="reinsuranceConclusion"    column="reinsurance_conclusion"    />
+        <result property="calcStatus"    column="calc_status"    />
+        <result property="dataStatus"    column="data_status"    />
+        <result property="em"    column="em"    />
+        <result property="confirmingOrder"    column="confirming_order"    />
+        <result property="contMakeDate"    column="cont_make_date"    />
+        <result property="cedeoutType"    column="cedeout_type"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectCedeoutFacultativeVo">
+        select id, batch_no, version, insured_no, insured_name, cont_no, risk_code, get_duty_code, liability_code, core_conclusion, programme_code, reinsurance_conclusion, calc_status, data_status, em, confirming_order, cont_make_date, cedeout_type, status, remark, is_del, create_by, create_time, update_by, update_time from t_cedeout_facultative
+    </sql>
+
+    <select id="selectCedeoutFacultativeList" parameterType="CedeoutFacultativeEntity" resultMap="CedeoutFacultativeResult">
+        <include refid="selectCedeoutFacultativeVo"/>
+        <where>  
+            <if test="batchNo != null  and batchNo != ''"> and batch_no = #{batchNo}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="insuredNo != null  and insuredNo != ''"> and insured_no = #{insuredNo}</if>
+            <if test="insuredName != null  and insuredName != ''"> and insured_name like concat('%', #{insuredName}, '%')</if>
+            <if test="contNo != null  and contNo != ''"> and cont_no = #{contNo}</if>
+            <if test="riskCode != null  and riskCode != ''"> and risk_code = #{riskCode}</if>
+            <if test="getDutyCode != null  and getDutyCode != ''"> and get_duty_code = #{getDutyCode}</if>
+            <if test="liabilityCode != null  and liabilityCode != ''"> and liability_code = #{liabilityCode}</if>
+            <if test="coreConclusion != null  and coreConclusion != ''"> and core_conclusion = #{coreConclusion}</if>
+            <if test="programmeCode != null  and programmeCode != ''"> and programme_code = #{programmeCode}</if>
+            <if test="reinsuranceConclusion != null  and reinsuranceConclusion != ''"> and reinsurance_conclusion = #{reinsuranceConclusion}</if>
+            <if test="calcStatus != null "> and calc_status = #{calcStatus}</if>
+            <if test="dataStatus != null "> and data_status = #{dataStatus}</if>
+            <if test="em != null "> and em = #{em}</if>
+            <if test="confirmingOrder != null  and confirmingOrder != ''"> and confirming_order = #{confirmingOrder}</if>
+            <if test="contMakeDate != null"> and cont_make_date = #{contMakeDate}</if>
+            <if test="cedeoutType != null"> and cedeout_type = #{cedeoutType}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="isDel != null "> and is_del = #{isDel}</if>
+            <if test="params.startContMakeDate != null">
+                and cont_make_date >= date_format(#{params.startContMakeDate}, '%Y-%m-%d')
+            </if>
+            <if test="params.endContMakeDate != null">
+                <![CDATA[
+                   and cont_make_date <= date_format(#{params.endContMakeDate}, '%Y-%m-%d')
+                ]]>
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectCedeoutFacultativeById" parameterType="Long" resultMap="CedeoutFacultativeResult">
+        <include refid="selectCedeoutFacultativeVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCedeoutFacultative" parameterType="CedeoutFacultativeEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into t_cedeout_facultative
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">batch_no,</if>
+            <if test="version != null">version,</if>
+            <if test="insuredNo != null">insured_no,</if>
+            <if test="insuredName != null">insured_name,</if>
+            <if test="contNo != null">cont_no,</if>
+            <if test="riskCode != null">risk_code,</if>
+            <if test="getDutyCode != null">get_duty_code,</if>
+            <if test="liabilityCode != null">liability_code,</if>
+            <if test="coreConclusion != null">core_conclusion,</if>
+            <if test="programmeCode != null">programme_code,</if>
+            <if test="reinsuranceConclusion != null">reinsurance_conclusion,</if>
+            <if test="calcStatus != null">calc_status,</if>
+            <if test="dataStatus != null">data_status,</if>
+            <if test="em != null">em,</if>
+            <if test="confirmingOrder != null">confirming_order,</if>
+            <if test="contMakeDate != null">cont_make_date,</if>
+            <if test="cedeoutType != null">cedeout_type,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="isDel != null">is_del,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">#{batchNo},</if>
+            <if test="version != null">#{version},</if>
+            <if test="insuredNo != null">#{insuredNo},</if>
+            <if test="insuredName != null">#{insuredName},</if>
+            <if test="contNo != null">#{contNo},</if>
+            <if test="getDutyCode != null">#{getDutyCode},</if>
+            <if test="liabilityCode != null">#{liabilityCode},</if>
+            <if test="coreConclusion != null">#{coreConclusion},</if>
+            <if test="programmeCode != null">#{programmeCode},</if>
+            <if test="reinsuranceConclusion != null">#{reinsuranceConclusion},</if>
+            <if test="calcStatus != null">#{calcStatus},</if>
+            <if test="dataStatus != null">#{dataStatus},</if>
+            <if test="em != null">#{em},</if>
+            <if test="confirmingOrder != null">#{confirmingOrder},</if>
+            <if test="contMakeDate != null">#{contMakeDate},</if>
+            <if test="cedeoutType != null">#{cedeoutType},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCedeoutFacultative" parameterType="CedeoutFacultativeEntity">
+        update t_cedeout_facultative
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">batch_no = #{batchNo},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="insuredNo != null">insured_no = #{insuredNo},</if>
+            <if test="insuredName != null">insured_name = #{insuredName},</if>
+            <if test="contNo != null">cont_no = #{contNo},</if>
+            <if test="riskCode != null">risk_code = #{riskCode},</if>
+            <if test="getDutyCode != null">get_duty_code = #{getDutyCode},</if>
+            <if test="liabilityCode != null">liability_code = #{liabilityCode},</if>
+            <if test="coreConclusion != null">core_conclusion = #{coreConclusion},</if>
+            <if test="programmeCode != null">programme_code = #{programmeCode},</if>
+            <if test="reinsuranceConclusion != null">reinsurance_conclusion = #{reinsuranceConclusion},</if>
+            <if test="calcStatus != null">calc_status = #{calcStatus},</if>
+            <if test="dataStatus != null">data_status = #{dataStatus},</if>
+            <if test="em != null">em = #{em},</if>
+            <if test="confirmingOrder != null">confirming_order = #{confirmingOrder},</if>
+            <if test="contMakeDate != null">cont_make_date = #{contMakeDate},</if>
+            <if test="cedeoutType != null">cedeout_type = #{cedeoutType},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="isDel != null">is_del = #{isDel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCedeoutFacultativeById" parameterType="Long">
+        delete from t_cedeout_facultative where id = #{id}
+    </delete>
+
+    <delete id="deleteCedeoutFacultativeByIds" parameterType="String">
+        delete from t_cedeout_facultative where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectCedeoutFacultativeByIds" parameterType="Long" resultMap="CedeoutFacultativeResult">
+        <include refid="selectCedeoutFacultativeVo"/>
+        where id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+</mapper>

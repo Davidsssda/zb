@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.CedeoutLiabilityContractRelMapper">
+    
+    <resultMap type="CedeoutLiabilityContractRelEntity" id="CedeoutLiabilityContractRelResult">
+        <result property="id"    column="id"    />
+        <result property="programmeCode"    column="programme_code"    />
+        <result property="programmeName"    column="programme_name"    />
+        <result property="companyCode"    column="company_code"    />
+        <result property="companyName"    column="company_name"    />
+        <result property="riskCode"    column="risk_code"    />
+        <result property="riskName"    column="risk_name"    />
+        <result property="liabilityCode"    column="liability_code"    />
+        <result property="liabilityName"    column="liability_name"    />
+        <result property="contractCode"    column="contract_code"    />
+        <result property="contractName"    column="contract_name"    />
+        <result property="mainContractCode"    column="main_contract_code"    />
+        <result property="mainContractName"    column="main_contract_name"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectCedeoutLiabilityContractRelVo">
+        select id, programme_code, programme_name, company_code, company_name, risk_code, risk_name, liability_code,
+               liability_name, contract_code, contract_name, main_contract_code, main_contract_name, is_del, status, create_by,
+               create_time, update_by, update_time from t_cedeout_liability_contract_rel
+    </sql>
+
+    <select id="selectCedeoutLiabilityContractRelList" parameterType="CedeoutLiabilityContractRelEntity" resultMap="CedeoutLiabilityContractRelResult">
+        <include refid="selectCedeoutLiabilityContractRelVo"/>
+        <where>  
+            <if test="programmeCode != null  and programmeCode != ''"> and programme_code = #{programmeCode}</if>
+            <if test="programmeName != null  and programmeName != ''"> and programme_name like concat('%', #{programmeName}, '%')</if>
+            <if test="companyCode != null  and companyCode != ''"> and company_code = #{companyCode}</if>
+            <if test="companyName != null  and companyName != ''"> and company_name like concat('%', #{companyName}, '%')</if>
+            <if test="riskCode != null  and riskCode != ''"> and risk_code = #{riskCode}</if>
+            <if test="riskName != null  and riskName != ''"> and risk_name like concat('%', #{riskName}, '%')</if>
+            <if test="liabilityCode != null  and liabilityCode != ''"> and liability_code = #{liabilityCode}</if>
+            <if test="liabilityName != null  and liabilityName != ''"> and liability_name like concat('%', #{liabilityName}, '%')</if>
+            <if test="contractCode != null  and contractCode != ''"> and contract_code = #{contractCode}</if>
+            <if test="contractName != null  and contractName != ''"> and contract_name like concat('%', #{contractName}, '%')</if>
+            <if test="mainContractCode != null  and mainContractCode != ''"> and main_contract_code = #{mainContractCode}</if>
+            <if test="mainContractName != null  and mainContractName != ''"> and main_contract_name like concat('%', #{mainContractName}, '%')</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="params.programmeCodes != null and params.programmeCodes.size > 0">
+            	and programme_code in
+	            <foreach item="programmeCode" collection="params.programmeCodes" open="(" separator="," close=")">
+	            	#{programmeCode}
+	            </foreach>
+            </if>
+            and is_del = 0
+        </where>
+    </select>
+    
+    <select id="selectCedeoutLiabilityContractRelById" parameterType="Long" resultMap="CedeoutLiabilityContractRelResult">
+        <include refid="selectCedeoutLiabilityContractRelVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCedeoutLiabilityContractRel" parameterType="CedeoutLiabilityContractRelEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into t_cedeout_liability_contract_rel
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="programmeCode != null">programme_code,</if>
+            <if test="programmeName != null">programme_name,</if>
+            <if test="companyCode != null">company_code,</if>
+            <if test="companyName != null">company_name,</if>
+            <if test="riskCode != null">risk_code,</if>
+            <if test="riskName != null">risk_name,</if>
+            <if test="liabilityCode != null">liability_code,</if>
+            <if test="liabilityName != null">liability_name,</if>
+            <if test="contractCode != null">contract_code,</if>
+            <if test="contractName != null">contract_name,</if>
+            <if test="mainContractCode != null">main_contract_code,</if>
+            <if test="mainContractName != null">main_contract_name,</if>
+            <if test="isDel != null">is_del,</if>
+            <if test="status != null">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="programmeCode != null">#{programmeCode},</if>
+            <if test="programmeName != null">#{programmeName},</if>
+            <if test="companyCode != null">#{companyCode},</if>
+            <if test="companyName != null">#{companyName},</if>
+            <if test="riskCode != null">#{riskCode},</if>
+            <if test="riskName != null">#{riskName},</if>
+            <if test="liabilityCode != null">#{liabilityCode},</if>
+            <if test="liabilityName != null">#{liabilityName},</if>
+            <if test="contractCode != null">#{contractCode},</if>
+            <if test="contractName != null">#{contractName},</if>
+            <if test="mainContractCode != null">#{mainContractCode},</if>
+            <if test="mainContractName != null">#{mainContractName},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCedeoutLiabilityContractRel" parameterType="CedeoutLiabilityContractRelEntity">
+        update t_cedeout_liability_contract_rel
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="programmeCode != null">programme_code = #{programmeCode},</if>
+            <if test="programmeName != null">programme_name = #{programmeName},</if>
+            <if test="companyCode != null">company_code = #{companyCode},</if>
+            <if test="companyName != null">company_name = #{companyName},</if>
+            <if test="riskCode != null">risk_code = #{riskCode},</if>
+            <if test="riskName != null">risk_name = #{riskName},</if>
+            <if test="liabilityCode != null">liability_code = #{liabilityCode},</if>
+            <if test="liabilityName != null">liability_name = #{liabilityName},</if>
+            <if test="contractCode != null">contract_code = #{contractCode},</if>
+            <if test="contractName != null">contract_name = #{contractName},</if>
+            <if test="mainContractCode != null">main_contract_code = #{mainContractCode},</if>
+            <if test="mainContractName != null">main_contract_name = #{mainContractName},</if>
+            <if test="isDel != null">is_del = #{isDel},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCedeoutLiabilityContractRelById" parameterType="Long">
+        delete from t_cedeout_liability_contract_rel where id = #{id}
+    </delete>
+
+    <delete id="deleteCedeoutLiabilityContractRelByIds" parameterType="String">
+        delete from t_cedeout_liability_contract_rel where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <delete id="deleteCedeoutLiabilityContractRelByProgrammeCode" parameterType="String">
+        delete from t_cedeout_liability_contract_rel where programme_code = #{programmeCode}
+    </delete>
+
+</mapper>

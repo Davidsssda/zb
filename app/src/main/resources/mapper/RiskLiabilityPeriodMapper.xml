@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.RiskLiabilityPeriodMapper">
+    
+    <resultMap type="RiskLiabilityPeriodEntity" id="RiskLiabilityPeriodResult">
+        <result property="id"    column="id"    />
+        <result property="riskCode"    column="risk_code"    />
+        <result property="riskName"    column="risk_name"    />
+        <result property="liabilityCode"    column="liability_code"    />
+        <result property="liabilityName"    column="liability_name"    />
+        <result property="periodTypeCode"    column="period_type_code"    />
+        <result property="periodTypeName"    column="period_type_name"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectRiskLiabilityPeriodVo">
+        select id, risk_code, risk_name, liability_code, liability_name, period_type_code, period_type_name, create_by, create_time, update_by, update_time from t_risk_liability_period
+    </sql>
+
+    <select id="selectRiskLiabilityPeriodList" parameterType="RiskLiabilityPeriodEntity" resultMap="RiskLiabilityPeriodResult">
+        <include refid="selectRiskLiabilityPeriodVo"/>
+        <where>  
+            <if test="riskCode != null  and riskCode != ''"> and risk_code = #{riskCode}</if>
+            <if test="riskName != null  and riskName != ''"> and risk_name like concat('%', #{riskName}, '%')</if>
+            <if test="liabilityCode != null  and liabilityCode != ''"> and liability_code = #{liabilityCode}</if>
+            <if test="liabilityName != null  and liabilityName != ''"> and liability_name like concat('%', #{liabilityName}, '%')</if>
+            <if test="periodTypeCode != null  and periodTypeCode != ''"> and period_type_code = #{periodTypeCode}</if>
+            <if test="periodTypeName != null  and periodTypeName != ''"> and period_type_name like concat('%', #{periodTypeName}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectRiskLiabilityPeriodById" parameterType="Long" resultMap="RiskLiabilityPeriodResult">
+        <include refid="selectRiskLiabilityPeriodVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertRiskLiabilityPeriod" parameterType="RiskLiabilityPeriodEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into t_risk_liability_period
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="riskCode != null and riskCode != ''">risk_code,</if>
+            <if test="riskName != null and riskName != ''">risk_name,</if>
+            <if test="liabilityCode != null and liabilityCode != ''">liability_code,</if>
+            <if test="liabilityName != null and liabilityName != ''">liability_name,</if>
+            <if test="periodTypeCode != null and periodTypeCode != ''">period_type_code,</if>
+            <if test="periodTypeName != null and periodTypeName != ''">period_type_name,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="riskCode != null and riskCode != ''">#{riskCode},</if>
+            <if test="riskName != null and riskName != ''">#{riskName},</if>
+            <if test="liabilityCode != null and liabilityCode != ''">#{liabilityCode},</if>
+            <if test="liabilityName != null and liabilityName != ''">#{liabilityName},</if>
+            <if test="periodTypeCode != null and periodTypeCode != ''">#{periodTypeCode},</if>
+            <if test="periodTypeName != null and periodTypeName != ''">#{periodTypeName},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+	
+	<insert id="batchInsertRiskLiabilityPeriod" parameterType="java.util.List" useGeneratedKeys="true" keyProperty="id">
+        insert into t_risk_liability_period (risk_code, risk_name, liability_code, liability_name, period_type_code, period_type_name, create_by, create_time, update_by, update_time)
+        values
+        <foreach collection="list" index="index" item="item" separator=",">
+        	(#{item.riskCode}, #{item.riskName}, #{item.liabilityCode}, #{item.liabilityName}, #{item.periodTypeCode}, #{item.periodTypeName}, #{item.createBy}, #{item.createTime}, #{item.updateBy}, #{item.updateTime})
+        </foreach>
+    </insert>
+    
+    <update id="updateRiskLiabilityPeriod" parameterType="RiskLiabilityPeriodEntity">
+        update t_risk_liability_period
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="riskCode != null and riskCode != ''">risk_code = #{riskCode},</if>
+            <if test="riskName != null and riskName != ''">risk_name = #{riskName},</if>
+            <if test="liabilityCode != null and liabilityCode != ''">liability_code = #{liabilityCode},</if>
+            <if test="liabilityName != null and liabilityName != ''">liability_name = #{liabilityName},</if>
+            <if test="periodTypeCode != null and periodTypeCode != ''">period_type_code = #{periodTypeCode},</if>
+            <if test="periodTypeName != null and periodTypeName != ''">period_type_name = #{periodTypeName},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteRiskLiabilityPeriodById" parameterType="Long">
+        delete from t_risk_liability_period where id = #{id}
+    </delete>
+
+    <delete id="deleteRiskLiabilityPeriodByIds" parameterType="String">
+        delete from t_risk_liability_period where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteRiskLiabilityPeriods">
+        delete from t_risk_liability_period where risk_code=#{riskCode} and liability_code = #{liabilityCode}
+    </delete>
+</mapper>

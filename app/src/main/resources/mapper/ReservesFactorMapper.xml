@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.ReservesFactorMapper">
+    
+    <resultMap type="ReservesFactorEntity" id="ReservesFactorResult">
+        <result property="id"    column="id"    />
+        <result property="batchNo"    column="batch_no"    />
+        <result property="version"    column="version"    />
+        <result property="riskCode"    column="risk_code"    />
+        <result property="factorType"    column="factor_type"    />
+        <result property="planCode"    column="plan_code"    />
+        <result property="riskType"    column="risk_type"    />
+        <result property="inusredMrtclst"    column="inusred_mrtclst"    />
+        <result property="insuredSex"    column="insured_sex"    />
+        <result property="insuredAge"    column="insured_age"    />
+        <result property="insuYear"    column="insu_year"    />
+        <result property="insuYearFlag"    column="insu_year_flag"    />
+        <result property="payIntv"    column="pay_intv"    />
+        <result property="payendYear"    column="payend_year"    />
+        <result property="payendYearFlag"    column="payend_year_flag"    />
+        <result property="policyYear"    column="policy_year"    />
+        <result property="premium"    column="premium"    />
+        <result property="amount"    column="amount"    />
+        <result property="initReserve"    column="init_reserve"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectReservesFactorVo">
+        select id, batch_no, version, risk_code, factor_type, plan_code, risk_type, inusred_mrtclst, insured_sex, insured_age, insu_year, insu_year_flag, pay_intv, payend_year, payend_year_flag, policy_year, premium, amount, init_reserve, status, remark, is_del, create_by, create_time, update_by, update_time from t_reserves_factor
+    </sql>
+
+    <select id="selectReservesFactorList" parameterType="ReservesFactorQuery" resultMap="ReservesFactorResult">
+        <include refid="selectReservesFactorVo"/>
+        <where>  
+            <if test="batchNo != null  and batchNo != ''"> and batch_no = #{batchNo}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="riskCode != null  and riskCode != ''"> and risk_code = #{riskCode}</if>
+            <if test="factorType != null  and factorType != ''"> and factor_type = #{factorType}</if>
+            <if test="planCode != null and planCode != ''"> and plan_code = #{planCode}</if>
+            <if test="riskType != null and riskType != ''"> and risk_type = #{riskType}</if>
+            <if test="inusredMrtclst != null "> and inusred_mrtclst = #{inusredMrtclst}</if>
+            <if test="insuredSex != null "> and insured_sex = #{insuredSex}</if>
+            <if test="insuredAge != null "> and insured_age = #{insuredAge}</if>
+            <if test="insuYear != null "> and insu_year = #{insuYear}</if>
+            <if test="insuYearFlag != null  and insuYearFlag != ''"> and insu_year_flag = #{insuYearFlag}</if>
+            <if test="payIntv != null"> and pay_intv = #{payIntv}</if>
+            <if test="payendYear != null "> and payend_year = #{payendYear}</if>
+            <if test="payendYearFlag != null  and payendYearFlag != ''"> and payend_year_flag = #{payendYearFlag}</if>
+            <if test="policyYear != null "> and policy_year = #{policyYear}</if>
+            <if test="premium != null "> and premium = #{premium}</if>
+            <if test="amount != null "> and amount = #{amount}</if>
+            <if test="initReserve != null "> and init_reserve = #{initReserve}</if>
+            <if test="status != null "> and status = #{status}</if>
+            and is_del = 0
+        </where>
+    </select>
+    
+    <select id="selectReservesFactorValueList" parameterType="ReservesFactorQuery" resultMap="ReservesFactorResult">
+        select id, risk_code, plan_code, risk_type, insured_sex, insured_age, insu_year, insu_year_flag, payend_year, payend_year_flag, policy_year, premium, amount, init_reserve
+        from t_reserves_factor where is_del = 0
+       	<if test="status != null "> and status = #{status}</if>
+        <if test="riskCode != null and riskCode != ''"> and risk_code = #{riskCode}</if>
+        <if test="params.startRows != null and params.pageSize != null">order by id limit #{params.startRows}, #{params.pageSize}</if>
+    </select>
+    
+    <select id="selectReservesFactorCount" parameterType="ReservesFactorQuery" resultType="java.lang.Integer">
+        select count(1) from t_reserves_factor where is_del = 0
+       	<if test="status != null "> and status = #{status}</if>
+        <if test="riskCode != null  and riskCode != ''"> and risk_code = #{riskCode}</if>
+    </select>
+    
+    <select id="selectReservesFactorById" parameterType="Long" resultMap="ReservesFactorResult">
+        <include refid="selectReservesFactorVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertReservesFactor" parameterType="ReservesFactorEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into t_reserves_factor
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">batch_no,</if>
+            <if test="version != null">version,</if> 
+            <if test="riskCode != null and riskCode != ''">risk_code,</if>
+            <if test="factorType != null and factorType != ''">factor_type,</if>
+            <if test="planCode != null and planCode != ''">plan_code,</if>
+            <if test="riskType != null and riskType != ''">risk_type,</if>
+            <if test="inusredMrtclst != null">inusred_mrtclst,</if>
+            <if test="insuredSex != null">insured_sex,</if>
+            <if test="insuredAge != null">insured_age,</if>
+            <if test="insuYear != null">insu_year,</if>
+            <if test="insuYearFlag != null and insuYearFlag != ''">insu_year_flag,</if>
+            <if test="payIntv != null">pay_intv,</if>
+            <if test="payendYear != null">payend_year,</if>
+            <if test="payendYearFlag != null and payendYearFlag != ''">payend_year_flag,</if>
+            <if test="policyYear != null">policy_year,</if>
+            <if test="premium != null">premium,</if>
+            <if test="amount != null">amount,</if>
+            <if test="initReserve != null">init_reserve,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDel != null">is_del,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">#{batchNo},</if>
+            <if test="version != null">#{version},</if>
+            <if test="riskCode != null and riskCode != ''">#{riskCode},</if>
+            <if test="factorType != null and factorType != ''">#{factorType},</if>
+            <if test="planCode != null and planCode != ''">#{planCode},</if>
+            <if test="riskType != null and riskType != ''">#{riskType},</if>
+            <if test="inusredMrtclst != null">#{inusredMrtclst},</if>
+            <if test="insuredSex != null">#{insuredSex},</if>
+            <if test="insuredAge != null">#{insuredAge},</if>
+            <if test="insuYear != null">#{insuYear},</if>
+            <if test="insuYearFlag != null and insuYearFlag != ''">#{insuYearFlag},</if>
+            <if test="payIntv != null">#{payIntv},</if>
+            <if test="payendYear != null">#{payendYear},</if>
+            <if test="payendYearFlag != null and payendYearFlag != ''">#{payendYearFlag},</if>
+            <if test="policyYear != null">#{policyYear},</if>
+            <if test="premium != null">#{premium},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="initReserve != null">#{initReserve},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateReservesFactor" parameterType="ReservesFactorEntity">
+        update t_reserves_factor
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="batchNo != null and batchNo != ''">batch_no = #{batchNo},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="riskCode != null and riskCode != ''">risk_code = #{riskCode},</if>
+            <if test="factorType != null and factorType != ''">factor_type = #{factorType},</if>
+            <if test="planCode != null and planCode != ''">plan_code = #{planCode},</if>
+            <if test="riskType != null and riskType != ''">risk_type = #{riskType},</if>
+            <if test="inusredMrtclst != null">inusred_mrtclst = #{inusredMrtclst},</if>
+            <if test="insuredSex != null">insured_sex = #{insuredSex},</if>
+            <if test="insuredAge != null">insured_age = #{insuredAge},</if>
+            <if test="insuYear != null">insu_year = #{insuYear},</if>
+            <if test="insuYearFlag != null and insuYearFlag != ''">insu_year_flag = #{insuYearFlag},</if>
+            <if test="payIntv != null">pay_intv = #{payIntv},</if>
+            <if test="payendYear != null">payend_year = #{payendYear},</if>
+            <if test="payendYearFlag != null and payendYearFlag != ''">payend_year_flag = #{payendYearFlag},</if>
+            <if test="policyYear != null">policy_year = #{policyYear},</if>
+            <if test="premium != null">premium = #{premium},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="initReserve != null">init_reserve = #{initReserve},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDel != null">is_del = #{isDel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="deleteReservesFactorById" parameterType="Long">
+        update t_reserves_factor set is_del = 1 where id = #{id}
+    </update>
+
+    <update id="deleteReservesFactorByIds" parameterType="String">
+        update t_reserves_factor set is_del = 1 where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+    
+    <select id="selectReservesFactor" parameterType="ReservesFactorQuery" resultMap="ReservesFactorResult">
+        <include refid="selectReservesFactorVo"/>
+        <where>  
+            <if test="riskCode != null  and riskCode != ''"> and risk_code = #{riskCode}</if>
+            <if test="factorType != null  and factorType != ''"> and factor_type = #{factorType}</if>
+            <if test="planCode != null  and planCode != ''"> and plan_code = #{planCode}</if>
+            <if test="riskType != null  and riskType != ''"> and risk_type = #{riskType}</if>
+            <if test="inusredMrtclst != null "> and inusred_mrtclst = #{inusredMrtclst}</if>
+            <if test="insuredSex != null "> and insured_sex = #{insuredSex}</if>
+            <if test="insuredAge != null "> and insured_age = #{insuredAge}</if>
+            <if test="insuYear != null "> and insu_year = #{insuYear}</if>
+            <if test="insuYearFlag != null  and insuYearFlag != ''"> and insu_year_flag = #{insuYearFlag}</if>
+            <if test="payendYear != null "> and payend_year = #{payendYear}</if>
+            <if test="payendYearFlag != null  and payendYearFlag != ''"> and payend_year_flag = #{payendYearFlag}</if>
+            <if test="policyYear != null "> and policy_year = #{policyYear}</if>
+            <if test="status != null "> and status = #{status}</if>
+            and is_del = 0
+        </where>
+        limit 1
+    </select>
+
+</mapper>

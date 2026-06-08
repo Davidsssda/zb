@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.EntityMapper">
+
+    <!-- 批量插入 -->
+    <insert id="insertBatch" parameterType="InsertBatchParamDTO">
+        INSERT INTO ${tableName}
+        <foreach collection="columnNames" item="item" index="index" separator="," open="(" close=")">${item}</foreach>
+        values
+        <foreach collection="columnValues" item="item" index="index" separator=",">
+            <foreach collection="item" item="v" index="index" separator="," open="(" close=")">#{v}</foreach>
+        </foreach>
+    </insert>
+
+</mapper>

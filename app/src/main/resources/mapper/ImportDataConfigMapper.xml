@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.ImportDataConfigMapper">
+    
+    <resultMap type="ImportDataConfigEntity" id="ImportDataConfigResult">
+        <result property="id"    column="id"    />
+        <result property="tableEn"    column="table_en"    />
+        <result property="tableName"    column="table_name"    />
+        <result property="tableEntity"    column="table_entity"    />
+        <result property="mainTable"    column="main_table"    />
+        <result property="mainTableName"    column="main_table_name"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectImportDataConfigVo">
+        select id, table_en, table_name, table_entity, main_table, main_table_name, status, remark, is_del, create_by, create_time, update_by, update_time from t_import_data_config
+    </sql>
+
+    <select id="selectImportDataConfigList" parameterType="ImportDataConfigQuery" resultMap="ImportDataConfigResult">
+        <include refid="selectImportDataConfigVo"/>
+        where status = 0 and is_del = 0 and main_table = 1
+        <if test="tableEn != null  and tableEn != ''"> and table_en like concat('%', #{tableEn}, '%')</if>
+        <if test="tableName != null  and tableName != ''"> and `table_name` like concat('%', #{tableName}, '%')</if>
+    </select>
+    
+    <select id="selectImportDataConfigById" parameterType="Long" resultMap="ImportDataConfigResult">
+        <include refid="selectImportDataConfigVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectImportDataConfigByIds" parameterType="Long" resultMap="ImportDataConfigResult">
+        <include refid="selectImportDataConfigVo"/>
+        where status = 0 and is_del = 0
+        <if test="ids != null and ids.size() > 0">
+            and id in
+            <foreach item="id" collection="ids" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+    </select>
+        
+    <insert id="insertImportDataConfig" parameterType="ImportDataConfigEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into t_import_data_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="tableEn != null and tableEn != ''">table_en,</if>
+            <if test="tableName != null and tableName != ''">table_name,</if>
+            <if test="tableEntity != null and tableEntity != ''">table_entity,</if>
+            <if test="mainTable != null">main_table,</if>
+            <if test="mainTableName != null and mainTableName != ''">main_table_name,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDel != null">is_del,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="tableEn != null and tableEn != ''">#{tableEn},</if>
+            <if test="tableName != null and tableName != ''">#{tableName},</if>
+            <if test="tableEntity != null and tableEntity != ''">#{tableEntity},</if>
+            <if test="mainTable != null and mainTable != ''">#{mainTable},</if>
+            <if test="mainTableName != null and mainTableName != ''">#{mainTableName},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateImportDataConfig" parameterType="ImportDataConfigEntity">
+        update t_import_data_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="tableEn != null and tableEn != ''">table_en = #{tableEn},</if>
+            <if test="tableName != null and tableName != ''">table_name = #{tableName},</if>
+            <if test="tableEntity != null and tableEntity != ''">table_entity = #{tableEntity},</if>
+            <if test="mainTable != null">main_table = #{mainTable},</if>
+            <if test="mainTableName != null and mainTableName != ''">main_table_name = #{mainTableName},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDel != null">is_del = #{isDel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteImportDataConfigById" parameterType="Long">
+        delete from t_import_data_config where id = #{id}
+    </delete>
+
+    <delete id="deleteImportDataConfigByIds" parameterType="String">
+        delete from t_import_data_config where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectImportDataConfigByTableName" parameterType="String" resultMap="ImportDataConfigResult">
+        <include refid="selectImportDataConfigVo"/>
+        where status = 0 and is_del = 0 and `table_name` = #{tableName}
+    </select>
+
+    <select id="selectImportDataConfigByMainTableNames" parameterType="String" resultMap="ImportDataConfigResult">
+        <include refid="selectImportDataConfigVo"/>
+        where status = 0 and is_del = 0
+        and main_table_name in
+        <foreach item="tableEn" collection="tableEnList" open="(" separator="," close=")">
+            #{tableEn}
+        </foreach>
+    </select>
+
+</mapper>

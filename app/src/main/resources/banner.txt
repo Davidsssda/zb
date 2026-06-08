@@ -1,0 +1,2 @@
+Application Version: ${lightning.version}
+Spring Boot Version: ${spring-boot.version}

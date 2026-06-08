@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.CedeoutContractLiabilityTrackMapper">
+    
+    <resultMap type="CedeoutContractLiabilityTrackEntity" id="CedeoutContractLiabilityTrackResult">
+        <result property="trackId"    column="track_id"    />
+        <result property="id"    column="id"    />
+        <result property="batchNo"    column="batch_no"    />
+        <result property="version"    column="version"    />
+        <result property="contractCode"    column="contract_code"    />
+        <result property="riskCode"    column="risk_code"    />
+        <result property="liabilityCode"    column="liability_code"    />
+        <result property="startDate"    column="start_date"    />
+        <result property="endDate"    column="end_date"    />
+        <result property="cedeoutWay"    column="cedeout_way"    />
+        <result property="selfAmount"    column="self_amount"    />
+        <result property="selfRatio"    column="self_ratio"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="isDel"    column="is_del"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectCedeoutContractLiabilityTrackVo">
+        select track_id, id, batch_no, version, contract_code, risk_code, liability_code, start_date, end_date, cedeout_way, self_amount, self_ratio, status, remark, is_del, create_by, create_time, update_by, update_time from t_cedeout_contract_liability_track
+    </sql>
+
+    <select id="selectCedeoutContractLiabilityTrackList" parameterType="CedeoutContractLiabilityTrackQuery" resultMap="CedeoutContractLiabilityTrackResult">
+        <include refid="selectCedeoutContractLiabilityTrackVo"/>
+        <where>  
+            <if test="batchNo != null  and batchNo != ''"> and batch_no = #{batchNo}</if>
+            <if test="version != null "> and version = #{version}</if>
+            <if test="contractCode != null  and contractCode != ''"> and contract_code = #{contractCode}</if>
+            <if test="riskCode != null  and riskCode != ''"> and risk_code = #{riskCode}</if>
+            <if test="liabilityCode != null  and liabilityCode != ''"> and liability_code = #{liabilityCode}</if>
+            <if test="startDate != null "> and start_date = #{startDate}</if>
+            <if test="endDate != null "> and end_date = #{endDate}</if>
+            <if test="cedeoutWay != null "> and cedeout_way = #{cedeoutWay}</if>
+            <if test="selfAmount != null "> and self_amount = #{selfAmount}</if>
+            <if test="selfRatio != null "> and self_ratio = #{selfRatio}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="isDel != null "> and is_del = #{isDel}</if>
+        </where>
+    </select>
+    
+    <select id="selectCedeoutContractLiabilityTrackByTrackId" parameterType="Long" resultMap="CedeoutContractLiabilityTrackResult">
+        <include refid="selectCedeoutContractLiabilityTrackVo"/>
+        where track_id = #{trackId}
+    </select>
+        
+    <insert id="insertCedeoutContractLiabilityTrack" parameterType="CedeoutContractLiabilityTrackEntity" useGeneratedKeys="true" keyProperty="trackId">
+        insert into t_cedeout_contract_liability_track
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="batchNo != null and batchNo != ''">batch_no,</if>
+            <if test="version != null">version,</if>
+            <if test="contractCode != null and contractCode != ''">contract_code,</if>
+            <if test="riskCode != null and riskCode != ''">risk_code,</if>
+            <if test="liabilityCode != null">liability_code,</if>
+            <if test="startDate != null">start_date,</if>
+            <if test="endDate != null">end_date,</if>
+            <if test="cedeoutWay != null">cedeout_way,</if>
+            <if test="selfAmount != null">self_amount,</if>
+            <if test="selfRatio != null">self_ratio,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="isDel != null">is_del,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="batchNo != null and batchNo != ''">#{batchNo},</if>
+            <if test="version != null">#{version},</if>
+            <if test="contractCode != null and contractCode != ''">#{contractCode},</if>
+            <if test="riskCode != null and riskCode != ''">#{riskCode},</if>
+            <if test="liabilityCode != null">#{liabilityCode},</if>
+            <if test="startDate != null">#{startDate},</if>
+            <if test="endDate != null">#{endDate},</if>
+            <if test="cedeoutWay != null">#{cedeoutWay},</if>
+            <if test="selfAmount != null">#{selfAmount},</if>
+            <if test="selfRatio != null">#{selfRatio},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDel != null">#{isDel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCedeoutContractLiabilityTrack" parameterType="CedeoutContractLiabilityTrackEntity">
+        update t_cedeout_contract_liability_track
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="id != null">id = #{id},</if>
+            <if test="batchNo != null and batchNo != ''">batch_no = #{batchNo},</if>
+            <if test="version != null">version = #{version},</if>
+            <if test="contractCode != null and contractCode != ''">contract_code = #{contractCode},</if>
+            <if test="riskCode != null and riskCode != ''">risk_code = #{riskCode},</if>
+            <if test="liabilityCode != null">liability_code = #{liabilityCode},</if>
+            <if test="startDate != null">start_date = #{startDate},</if>
+            <if test="endDate != null">end_date = #{endDate},</if>
+            <if test="cedeoutWay != null">cedeout_way = #{cedeoutWay},</if>
+            <if test="selfAmount != null">self_amount = #{selfAmount},</if>
+            <if test="selfRatio != null">self_ratio = #{selfRatio},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="isDel != null">is_del = #{isDel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where track_id = #{trackId}
+    </update>
+
+    <delete id="deleteCedeoutContractLiabilityTrackByTrackId" parameterType="Long">
+        delete from t_cedeout_contract_liability_track where track_id = #{trackId}
+    </delete>
+
+    <delete id="deleteCedeoutContractLiabilityTrackByTrackIds" parameterType="String">
+        delete from t_cedeout_contract_liability_track where track_id in 
+        <foreach item="trackId" collection="array" open="(" separator="," close=")">
+            #{trackId}
+        </foreach>
+    </delete>
+</mapper>

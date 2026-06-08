@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.BasicDataMaintainMapper">
+
+    <!-- 查询核心险种编码和名称 -->
+    <select id="selectCoreLmriskappProdDictLabel" resultType="SysDictData">
+        select riskcode as dictValue, riskname as dictLabel, '' as listClass from t_external_core_lmriskapp_prod
+    </select>
+
+    <!-- 查询核心责任编码和名称 -->
+    <select id="selectCoreInsuranceLiabilityDictLabel" resultType="SysDictData">
+        select getdutycode as dictValue, getdutyname as dictLabel, '' as listClass from t_external_core_lmdutyget_prod
+    </select>
+
+    <!-- 查询核心责任编码和名称 - 根据险种编码查询 -->
+    <select id="selectCoreInsuranceLiabilityByRiskCodes" parameterType="Long" resultType="RiskLiabilityCoreReleDTO">
+        select lgp.getdutycode, lgp.getdutyname, lrd.riskcode
+        from t_external_core_lmdutyget_prod lgp
+        left join t_external_core_lmdutygetrela_prod rel on lgp.getdutycode =rel.getdutycode
+        left join t_external_core_lmriskduty_prod lrd on lrd.dutycode =rel.dutycode
+        where lgp.type = 1
+        <if test="riskCodes != null and riskCodes.size() > 0">
+            and lrd.riskcode in
+            <foreach item="riskCode" collection="riskCodes" open="(" separator="," close=")">
+                #{riskCode}
+            </foreach>
+        </if>
+    </select>
+
+    <!-- 查询核心险种编码和名称 -->
+    <select id="selectRiskLiabilityReinsuranceDutyDictLabel" resultType="SysDictData">
+        select liability_code as dictValue, liability_name as dictLabel, '' as listClass from t_risk_liability
+        group by liability_code, liability_name
+    </select>
+
+    <!-- 查询计算项名称 -->
+    <select id="selectFormulaItemNameDictLabel" resultType="SysDictData">
+        select item_name as dictValue, item_name as dictLabel, '' as listClass from t_formula_item
+    </select>
+
+    <!-- 查询公式名称 -->
+    <select id="selectFormulaNameDictLabel" resultType="SysDictData">
+        select formula_name as dictValue, formula_name as dictLabel, '' as listClass from t_formula
+    </select>
+
+    <!-- 查询公式编码 -->
+    <select id="selectFormulaCodeDictLabel" resultType="SysDictData">
+        select formula_code as dictValue, formula_code as dictLabel, '' as listClass from t_formula
+    </select>
+
+    <!-- 查询用户 -->
+    <select id="selectSysUserDictLabel" resultType="SysDictData">
+        select user_name as dictValue, nick_name as dictLabel, '' as listClass from sys_user where status = 0 and del_flag = 0
+    </select>
+
+    <!-- 查询方案 -->
+    <select id="selectProgrammeDictLabel" resultType="SysDictData">
+        select programme_code as dictValue, programme_name as dictLabel, '' as listClass
+        from t_cedeout_programme where status = 0 and is_del = 0
+    </select>
+
+    <!-- 查询导入导出数据 -->
+    <select id="selectDataConfigs" resultType="java.util.Map" parameterType="ImportDataConfigExportQuery">
+        select * from ${tableName} where is_del = 0
+        <if test="username != null and username != ''">and create_by = #{username}</if>
+        <if test="beginTime != null and beginTime != '' and endTime != null and endTime != ''">
+            <![CDATA[
+                and create_time >= #{beginTime}
+                and create_time <= #{endTime}
+            ]]>
+        </if>
+    </select>
+
+    <!-- 查询数据 -->
+    <select id="selectDataByCondition" resultType="java.util.Map" parameterType="String">
+        select * from ${tableName} where is_del = 0 and batch_no = #{batchNo}
+    </select>
+
+    <!-- 删除数据 -->
+    <select id="deleteDataByCondition" parameterType="String">
+        delete from ${tableName} where batch_no = #{batchNo}
+    </select>
+
+    <!-- 查询核心险种信息 -->
+    <select id="selectCoreLmriskappProd" resultType="CoreLmriskAppProdEntity">
+        select * from t_external_core_lmriskapp_prod where riskcode = #{riskcode} limit 1
+    </select>
+
+    <!-- 查询投连险账户份数 -->
+    <select id="selectInvestUnitCount" resultType="CoreLcinsureaccclassEntity">
+        select insuaccno, sum(unitcount) as unitcount from t_external_core_lcinsureaccclass_prod where contno = #{contno} and unitcount != 0 group by insuaccno
+    </select>
+
+    <!-- 查询投连险账户最近一天的净值 -->
+    <select id="selectInvestInsuaccnoUnitPrice" resultType="java.math.BigDecimal">
+        select unitpricesell from t_external_core_loaccunitprice_prod where insuaccno = #{insuaccno} order by startdate desc limit 1
+    </select>
+	
+	<!-- 查询投连险新单未计价或万能险最后一个月结息的账户价值 -->
+    <select id="selectContInsuaccValue" resultType="java.math.BigDecimal">
+        select sum(insuaccbala) as insuaccbala from t_external_core_lcinsureacc_prod where contno = #{contno}
+    </select>
+    
+    <!-- 查询投连险计价后的账户价值 -->
+    <select id="selectInvestContInsuaccValue" resultType="java.math.BigDecimal">
+        select sum(acc.unitcount * price.unitpricesell) as insuacc_value from (
+		select insuaccno, sum(unitcount) as unitcount from t_external_core_lcinsureaccclass_prod where contno=#{contno} and unitcount!=0 group by insuaccno) acc
+		inner join t_external_core_loaccunitprice_prod price on price.insuaccno=acc.insuaccno
+		where price.startdate=(select max(startdate) from t_external_core_loaccunitprice_prod where insuaccno=acc.insuaccno)
+    </select>
+    
+    <!-- 查询机构 -->
+    <select id="selectOrgShortNameDictLabel" resultType="SysDictData">
+        select comcode as dictValue, shortname as dictLabel, '' as listClass from t_external_core_ldcom_prod
+    </select>
+
+    <!-- 业务报表-财务报表 -->
+    <select id="selectFinancialStatement" resultType="FinancialStatementDTO">
+        select
+            IF(LENGTH(manage_com_code) >= 4, SUBSTRING(manage_com_code, 1, 4), manage_com_code) as orgCode,
+            risk_code as riskCode, risk_name as riskName,
+            <!-- 应付在保费 = (基础分保费 + 加费分保费) - 退回分保费 - 退回次标再保费 -->
+            sum(COALESCE(cedeout_premium, 0) + COALESCE(cedeout_add_premium, 0) - COALESCE(return_premium, 0) - COALESCE(return_cb_premium, 0)) as repremiumPayable,
+            <!-- 再保佣金 = 分保佣金 - 退还佣金 -->
+            sum(cedeout_commission - COALESCE(return_commission, 0)) as cedeoutCommission,
+            <!-- 摊回理赔金 -->
+            sum(COALESCE(return_claim_amount, 0)) as returnClaimAmount,
+            <!-- 摊回满期金 -->
+            sum(COALESCE(return_expired_gold, 0)) as returnExpiredGold
+        from t_dws_reinsu_trade
+        where
+            <![CDATA[
+                account_date >= str_to_date(#{startDate}, '%Y-%m-%d')
+                and account_date <= str_to_date(#{endDate}, '%Y-%m-%d')
+            ]]>
+        group by riskCode, orgCode, riskName
+    </select>
+
+    <!-- 查询核心险种信息 -->
+    <select id="selectCoreLmriskappProdList" parameterType="CoreLmriskAppProdEntity" resultType="CoreLmriskAppProdEntity">
+        select * from t_external_core_lmriskapp_prod
+        <where>
+            <if test="riskcode != null and riskcode != ''"> and riskcode = #{riskcode}</if>
+            <if test="risktype3 != null and risktype3 != ''"> and risktype3 = #{risktype3}</if>
+        </where>
+    </select>
+
+</mapper>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.reinsurance.mapper.DwsClaimMapper">
+    
+    <resultMap type="DwsClaimEntity" id="DwsClaimResult">
+    	<result property="uniqueKey"    column="unique_key"    />
+        <result property="contNo"    column="cont_no"    />
+        <result property="polNo"    column="pol_no"    />
+        <result property="insuredNo"    column="insured_no"    />
+        <result property="riskCode"    column="risk_code"    />
+        <result property="riskName"    column="risk_name"    />
+        <result property="subRiskFlag"    column="sub_risk_flag"    />
+        <result property="riskPeriod"    column="risk_period"    />
+        <result property="dutyCode"    column="duty_code"    />
+        <result property="dutyName"    column="duty_name"    />
+        <result property="getDutyCode"    column="get_duty_code"    />
+        <result property="getDutyName"    column="get_duty_name"    />
+        <result property="liabilityCode"    column="liability_code"    />
+        <result property="liabilityName"    column="liability_name"    />
+        <result property="clmCountLimit"    column="clm_count_limit"    />
+        <result property="busiOccurDate"    column="busi_occur_date"    />
+        <result property="busiOccurTime"    column="busi_occur_time"    />
+        <result property="clmNo"    column="clm_no"    />
+        <result property="clmRgtNo"    column="clm_rgt_no"    />
+        <result property="clmCaseNo"    column="clm_case_no"    />
+        <result property="clmState"    column="clm_state"    />
+        <result property="clmStandpay"    column="clm_standpay"    />
+        <result property="clmBeforepay"    column="clm_beforepay"    />
+        <result property="clmBalancepay"    column="clm_balancepay"    />
+        <result property="clmRealpay"    column="clm_realpay"    />
+        <result property="clmGiveType"    column="clm_give_type"    />
+        <result property="clmGiveTypeDesc"    column="clm_give_type_desc"    />
+        <result property="clmAccidentDate"    column="clm_accident_date"    />
+        <result property="clmAccDate"    column="clm_acc_date"    />
+        <result property="clmRptDate"    column="clm_rpt_date"    />
+        <result property="clmRgtDate"    column="clm_rgt_date"    />
+        <result property="clmCaseEndDate"    column="clm_case_end_date"    />
+        <result property="clmFeeSum"    column="clm_fee_sum"    />
+        <result property="clmAccidentReason"    column="clm_accident_reason"    />
+        <result property="clmAccresult1"    column="clm_accresult_1"    />
+        <result property="clmAccresult2"    column="clm_accresult_2"    />
+        <result property="clmAccresult1Name"    column="clm_accresult_1_name"    />
+        <result property="clmAccresult2Name"    column="clm_accresult_2_name"    />
+        <result property="clmFeeFinaType"    column="clm_fee_fina_type"    />
+        <result property="clmEnterAccDate"    column="clm_enter_acc_date"    />
+        <result property="clmDefoType"    column="clm_defo_type"    />
+        <result property="clmDefoGrade"    column="clm_defo_grade"    />
+        <result property="clmDefoName"    column="clm_defo_name"    />
+        <result property="clmDefoGradeName"    column="clm_defo_grade_name"    />
+        <result property="clmFeeType"    column="clm_fee_type"    />
+        <result property="clmBalTypeDesc"    column="clm_bal_type_desc"    />
+        <result property="clmSubFeeType"    column="clm_sub_fee_type"    />
+        <result property="clmSubBalTypeDesc"    column="clm_sub_bal_type_desc"    />
+        <result property="clmHospitalCode"    column="clm_hospital_code"    />
+        <result property="clmHospitalName"    column="clm_hospital_name"    />
+        <result property="clmInHospitalDate"    column="clm_in_hospital_date"    />
+        <result property="clmOutHospitalDate"    column="clm_out_hospital_date"    />
+        <result property="clmMakeDate"    column="clm_make_date"    />
+        <result property="clmMakeTime"    column="clm_make_time"    />
+    </resultMap>
+
+    <sql id="selectDwsClaimVo">
+        select unique_key, cont_no, pol_no, insured_no, risk_code, risk_name, sub_risk_flag, risk_period, duty_code, duty_name, get_duty_code, get_duty_name, liability_code, liability_name, clm_count_limit, busi_occur_date, busi_occur_time, clm_no, clm_rgt_no, clm_case_no, clm_state, clm_standpay, clm_beforepay, clm_balancepay, clm_realpay, clm_give_type, clm_give_type_desc, clm_accident_date, clm_acc_date, clm_rpt_date, clm_rgt_date, clm_case_end_date, clm_fee_sum, clm_accident_reason, clm_accresult_1, clm_accresult_2, clm_accresult_1_name, clm_accresult_2_name, clm_fee_fina_type, clm_enter_acc_date, clm_defo_type, clm_defo_grade, clm_defo_name, clm_defo_grade_name, clm_fee_type, clm_bal_type_desc, clm_sub_fee_type, clm_sub_bal_type_desc, clm_hospital_code, clm_hospital_name, clm_in_hospital_date, clm_out_hospital_date, clm_make_date, clm_make_time from v_dws_claim
+    </sql>
+
+    <select id="selectDwsClaimList" parameterType="DwsClaimEntity" resultMap="DwsClaimResult">
+        <include refid="selectDwsClaimVo"/>
+        <where>
+        	<if test="uniqueKey != null and uniqueKey != ''"> and unique_key = #{uniqueKey}</if>
+            <if test="contNo != null  and contNo != ''"> and cont_no = #{contNo}</if>
+            <if test="polNo != null  and polNo != ''"> and pol_no = #{polNo}</if>
+            <if test="insuredNo != null  and insuredNo != ''"> and insured_no = #{insuredNo}</if>
+            <if test="riskCode != null  and riskCode != ''"> and risk_code = #{riskCode}</if>
+            <if test="riskName != null  and riskName != ''"> and risk_name like concat('%', #{riskName}, '%')</if>
+            <if test="subRiskFlag != null  and subRiskFlag != ''"> and sub_risk_flag = #{subRiskFlag}</if>
+            <if test="riskPeriod != null  and riskPeriod != ''"> and risk_period = #{riskPeriod}</if>
+            <if test="dutyCode != null  and dutyCode != ''"> and duty_code = #{dutyCode}</if>
+            <if test="dutyName != null  and dutyName != ''"> and duty_name like concat('%', #{dutyName}, '%')</if>
+            <if test="getDutyCode != null  and getDutyCode != ''"> and get_duty_code = #{getDutyCode}</if>
+            <if test="getDutyName != null  and getDutyName != ''"> and get_duty_name like concat('%', #{getDutyName}, '%')</if>
+            <if test="liabilityCode != null  and liabilityCode != ''"> and liability_code = #{liabilityCode}</if>
+            <if test="liabilityName != null  and liabilityName != ''"> and liability_name like concat('%', #{liabilityName}, '%')</if>
+            <if test="clmCountLimit != null"> and clm_count_limit = #{clmCountLimit}</if>
+            <if test="busiOccurDate != null "> and busi_occur_date = #{busiOccurDate}</if>
+            <if test="clmNo != null  and clmNo != ''"> and clm_no = #{clmNo}</if>
+            <if test="clmRgtNo != null  and clmRgtNo != ''"> and clm_rgt_no = #{clmRgtNo}</if>
+            <if test="clmCaseNo != null  and clmCaseNo != ''"> and clm_case_no = #{clmCaseNo}</if>
+            <if test="clmState != null  and clmState != ''"> and clm_state = #{clmState}</if>
+            <if test="clmStandpay != null "> and clm_standpay = #{clmStandpay}</if>
+            <if test="clmBeforepay != null "> and clm_beforepay = #{clmBeforepay}</if>
+            <if test="clmBalancepay != null "> and clm_balancepay = #{clmBalancepay}</if>
+            <if test="clmRealpay != null "> and clm_realpay = #{clmRealpay}</if>
+            <if test="clmGiveType != null  and clmGiveType != ''"> and clm_give_type = #{clmGiveType}</if>
+            <if test="clmGiveTypeDesc != null  and clmGiveTypeDesc != ''"> and clm_give_type_desc = #{clmGiveTypeDesc}</if>
+            <if test="clmAccidentDate != null "> and clm_accident_date = #{clmAccidentDate}</if>
+            <if test="clmAccDate != null "> and clm_acc_date = #{clmAccDate}</if>
+            <if test="clmRptDate != null "> and clm_rpt_date = #{clmRptDate}</if>
+            <if test="clmRgtDate != null "> and clm_rgt_date = #{clmRgtDate}</if>
+            <if test="clmCaseEndDate != null "> and clm_case_end_date = #{clmCaseEndDate}</if>
+            <if test="clmFeeSum != null "> and clm_fee_sum = #{clmFeeSum}</if>
+            <if test="clmAccidentReason != null  and clmAccidentReason != ''"> and clm_accident_reason = #{clmAccidentReason}</if>
+            <if test="clmAccresult1 != null  and clmAccresult1 != ''"> and clm_accresult_1 = #{clmAccresult1}</if>
+            <if test="clmAccresult2 != null  and clmAccresult2 != ''"> and clm_accresult_2 = #{clmAccresult2}</if>
+            <if test="clmAccresult1Name != null  and clmAccresult1Name != ''"> and clm_accresult_1_name = #{clmAccresult1Name}</if>
+            <if test="clmAccresult2Name != null  and clmAccresult2Name != ''"> and clm_accresult_2_name = #{clmAccresult2Name}</if>
+            <if test="clmFeeFinaType != null  and clmFeeFinaType != ''"> and clm_fee_fina_type = #{clmFeeFinaType}</if>
+            <if test="clmEnterAccDate != null "> and clm_enter_acc_date = #{clmEnterAccDate}</if>
+            <if test="clmDefoType != null  and clmDefoType != ''"> and clm_defo_type = #{clmDefoType}</if>
+            <if test="clmDefoGrade != null  and clmDefoGrade != ''"> and clm_defo_grade = #{clmDefoGrade}</if>
+            <if test="clmDefoName != null  and clmDefoName != ''"> and clm_defo_name like concat('%', #{clmDefoName}, '%')</if>
+            <if test="clmDefoGradeName != null  and clmDefoGradeName != ''"> and clm_defo_grade_name like concat('%', #{clmDefoGradeName}, '%')</if>
+            <if test="clmFeeType != null  and clmFeeType != ''"> and clm_fee_type = #{clmFeeType}</if>
+            <if test="clmBalTypeDesc != null  and clmBalTypeDesc != ''"> and clm_bal_type_desc = #{clmBalTypeDesc}</if>
+            <if test="clmSubFeeType != null  and clmSubFeeType != ''"> and clm_sub_fee_type = #{clmSubFeeType}</if>
+            <if test="clmSubBalTypeDesc != null  and clmSubBalTypeDesc != ''"> and clm_sub_bal_type_desc = #{clmSubBalTypeDesc}</if>
+            <if test="clmHospitalCode != null  and clmHospitalCode != ''"> and clm_hospital_code = #{clmHospitalCode}</if>
+            <if test="clmHospitalName != null  and clmHospitalName != ''"> and clm_hospital_name like concat('%', #{clmHospitalName}, '%')</if>
+            <if test="clmInHospitalDate != null "> and clm_in_hospital_date = #{clmInHospitalDate}</if>
+            <if test="clmOutHospitalDate != null "> and clm_out_hospital_date = #{clmOutHospitalDate}</if>
+            <if test="clmMakeDate != null "> and clm_make_date = #{clmMakeDate}</if>
+            <if test="clmMakeTime != null  and clmMakeTime != ''"> and clm_make_time = #{clmMakeTime}</if>
+            <if test="params.startDate != null">
+			    and busi_occur_date &gt;= date_format(#{params.startDate}, '%Y-%m-%d')
+			</if>
+            <if test="params.endDate != null">
+            	and busi_occur_date &lt;= date_format(#{params.endDate}, '%Y-%m-%d')
+            </if>
+            
+            <if test="params.liabilityCodeNotEmpty != null">
+            	and liability_code is not null
+            </if>
+        </where>
+    </select>
+
+    <select id="getAlreadyClamCount" parameterType="DwsClaimEntity" resultType="java.lang.Integer">
+    	select count(1) from v_dws_claim
+        <where>
+            <if test="contNo != null and contNo != ''"> and cont_no = #{contNo}</if>
+            <if test="polNo != null and polNo != ''"> and pol_no = #{polNo}</if>
+            <if test="insuredNo != null and insuredNo != ''"> and insured_no = #{insuredNo}</if>
+            <if test="riskCode != null and riskCode != ''"> and risk_code = #{riskCode}</if>
+            <if test="liabilityCode != null and liabilityCode != ''"> and liability_code = #{liabilityCode}</if>
+            <if test="params.startDate != null">
+                and busi_occur_date &gt;= date_format(#{params.startDate}, '%Y-%m-%d')
+            </if>
+            <if test="params.endDate != null">
+                and busi_occur_date &lt;= date_format(#{params.endDate}, '%Y-%m-%d')
+            </if>
+        </where>
+    </select>
+
+</mapper>
